@@ -1,9 +1,10 @@
 import { useEffect, useMemo, useState } from 'react';
 import { Link, useSearchParams } from 'react-router-dom';
-import { ChevronRight, SlidersHorizontal, X } from 'lucide-react';
+import { Bell, CheckCircle2, ChevronRight, SlidersHorizontal, Sparkles, X } from 'lucide-react';
 import { products } from '../data/products';
 import ProductCard from '../components/product/ProductCard';
 import FilterSidebar from '../components/product/FilterSidebar';
+import Badge from '../components/ui/Badge';
 import Drawer from '../components/ui/Drawer';
 import Button from '../components/ui/Button';
 import SEOHead from '../components/ui/SEOHead';
@@ -11,7 +12,7 @@ import { ProductGridSkeleton } from '../components/ui/Skeleton';
 import { useSimulatedLoading } from '../hooks/useSimulatedLoading';
 
 const MAX_CATALOG_PRICE = 3000;
-const PAGE_SIZE = 8;
+const PAGE_SIZE = 12;
 
 const sortOptions = [
   { label: 'Featured', value: 'featured' },
@@ -21,7 +22,17 @@ const sortOptions = [
   { label: 'Top Rated', value: 'rating' },
 ];
 
-const validCategories = ['chains', 'lockets', 'rings'];
+const validCategories = ['chains', 'lockets', 'rings', 'bracelets', 'keychains', 'tattoos'];
+
+const categoryTitles = {
+  all: 'All Hardware',
+  rings: 'Rings',
+  bracelets: 'Bracelets',
+  keychains: 'Keychains',
+  chains: 'Chains',
+  lockets: 'Pendants & Lockets',
+  tattoos: 'Tattoos',
+};
 
 export default function Shop() {
   const [searchParams, setSearchParams] = useSearchParams();
@@ -40,6 +51,8 @@ export default function Shop() {
   const [sortBy, setSortBy] = useState('featured');
   const [visibleCount, setVisibleCount] = useState(PAGE_SIZE);
   const [mobileFiltersOpen, setMobileFiltersOpen] = useState(false);
+  const [tattooEmail, setTattooEmail] = useState('');
+  const [tattooNotifyState, setTattooNotifyState] = useState({ submitted: false, error: '' });
 
   // Sync filter state when URL ?category= changes (e.g., clicking Navbar category links)
   useEffect(() => {
@@ -143,13 +156,25 @@ export default function Shop() {
     return sorted;
   }, [filters, sortBy, urlQuery]);
 
+  const handleTattooNotify = (e) => {
+    e.preventDefault();
+    if (!tattooEmail.trim() || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(tattooEmail)) {
+      setTattooNotifyState({
+        submitted: false,
+        error: 'Enter a valid email address for drop alerts.',
+      });
+      return;
+    }
+    setTattooNotifyState({ submitted: true, error: '' });
+    setTattooEmail('');
+  };
+
+  const isTattoosCategory = filters.category === 'tattoos';
+
   const displayedProducts = filteredProducts.slice(0, visibleCount);
   const hasMore = visibleCount < filteredProducts.length;
 
-  const pageHeading =
-    filters.category === 'all'
-      ? 'All Hardware'
-      : filters.category.charAt(0).toUpperCase() + filters.category.slice(1);
+  const pageHeading = categoryTitles[filters.category] || 'All Hardware';
 
   const activeFilterCount =
     (filters.category !== 'all' ? 1 : 0) +
@@ -190,13 +215,21 @@ export default function Shop() {
               {pageHeading}
             </h1>
             <p className="mt-1.5 text-xs uppercase tracking-widest text-steel/80">
-              Showing {displayedProducts.length} of {filteredProducts.length}{' '}
-              {filteredProducts.length === 1 ? 'piece' : 'pieces'}
-              {urlQuery && (
-                <span>
-                  {' '}
-                  for &ldquo;<strong className="text-bone">{urlQuery}</strong>&rdquo;
+              {isTattoosCategory ? (
+                <span className="font-semibold text-red-400">
+                  Coming Soon &bull; Temporary &amp; Semi-Permanent Ink Drops
                 </span>
+              ) : (
+                <>
+                  Showing {displayedProducts.length} of {filteredProducts.length}{' '}
+                  {filteredProducts.length === 1 ? 'piece' : 'pieces'}
+                  {urlQuery && (
+                    <span>
+                      {' '}
+                      for &ldquo;<strong className="text-bone">{urlQuery}</strong>&rdquo;
+                    </span>
+                  )}
+                </>
               )}
             </p>
           </div>
@@ -273,7 +306,111 @@ export default function Shop() {
 
           {/* Product Grid: 2 cols mobile, 3 cols tablet, 4 cols desktop */}
           <div className="lg:col-span-9 xl:col-span-10">
-            {isLoading ? (
+            {isTattoosCategory ? (
+              <div className="relative overflow-hidden border border-[#9B0000]/60 bg-charcoal">
+                <div className="grid grid-cols-1 lg:grid-cols-12">
+                  <div className="relative min-h-[320px] lg:col-span-5">
+                    <img
+                      src="/images/categories/tattoos.jpg"
+                      alt="TAP OUT ACCESSORIES Tattoos Collection — Coming Soon"
+                      width="900"
+                      height="1100"
+                      className="h-full w-full object-cover"
+                    />
+                    <div className="absolute inset-0 bg-gradient-to-t from-ink via-ink/25 to-transparent lg:bg-gradient-to-r lg:from-transparent lg:to-charcoal" />
+                    <div className="absolute left-5 top-5">
+                      <Badge variant="Coming Soon">Coming Soon</Badge>
+                    </div>
+                  </div>
+
+                  <div className="flex flex-col justify-center p-7 sm:p-10 lg:col-span-7">
+                    <div className="inline-flex w-fit items-center gap-2 border border-[#9B0000]/70 bg-[#9B0000]/20 px-3 py-1.5 text-[11px] font-semibold uppercase tracking-[0.25em] text-red-300">
+                      <Sparkles size={13} /> New Category Dropping Soon
+                    </div>
+
+                    <h2 className="mt-5 font-heading text-4xl uppercase tracking-wider text-bone sm:text-5xl">
+                      Tattoos Collection
+                    </h2>
+
+                    <p className="mt-2 font-script text-3xl text-steel">
+                      Art That Becomes Part Of Your Style
+                    </p>
+
+                    <p className="mt-4 max-w-xl text-sm leading-relaxed text-steel/85">
+                      Our debut lineup of waterproof dark tribal, cyber-sigilism, and gothic
+                      temporary &amp; semi-permanent tattoos is currently in final production.
+                      Zero commitment, ultra-sharp ink density, engineered to last up to 14 days.
+                    </p>
+
+                    <div className="mt-6 grid grid-cols-1 gap-3 text-xs uppercase tracking-widest text-steel sm:grid-cols-3">
+                      <div className="border border-steel/20 bg-ink p-3">
+                        <span className="block text-bone font-semibold">Waterproof</span>
+                        <span className="mt-0.5 block text-[10px] text-steel/70">Sweat &amp; Shower Proof</span>
+                      </div>
+                      <div className="border border-steel/20 bg-ink p-3">
+                        <span className="block text-bone font-semibold">Skin-Safe Ink</span>
+                        <span className="mt-0.5 block text-[10px] text-steel/70">Plant-Based Formula</span>
+                      </div>
+                      <div className="border border-steel/20 bg-ink p-3">
+                        <span className="block text-bone font-semibold">Dark Y2K Art</span>
+                        <span className="mt-0.5 block text-[10px] text-steel/70">Original Gothic Drops</span>
+                      </div>
+                    </div>
+
+                    {tattooNotifyState.submitted ? (
+                      <div className="mt-7 flex items-center gap-3 border border-steel/45 bg-ink px-5 py-4 text-sm text-bone shadow-silver-glow">
+                        <CheckCircle2 size={18} className="shrink-0 text-bone" />
+                        <span>
+                          You&apos;re on the VIP list. We&apos;ll notify you the moment the Tattoos
+                          Collection drops.
+                        </span>
+                      </div>
+                    ) : (
+                      <form onSubmit={handleTattooNotify} noValidate className="mt-7 max-w-lg">
+                        <label
+                          htmlFor="tattoo-notify-email"
+                          className="mb-2 block text-[11px] font-semibold uppercase tracking-[0.2em] text-bone"
+                        >
+                          Get Notified When Tattoos Launch
+                        </label>
+                        <div className="flex flex-col gap-3 sm:flex-row sm:gap-0">
+                          <input
+                            id="tattoo-notify-email"
+                            type="email"
+                            value={tattooEmail}
+                            onChange={(e) => {
+                              setTattooEmail(e.target.value);
+                              if (tattooNotifyState.error) {
+                                setTattooNotifyState({ submitted: false, error: '' });
+                              }
+                            }}
+                            placeholder="ENTER YOUR EMAIL FOR DROP ALERT"
+                            className="flex-1 rounded-none border border-steel/40 bg-ink px-4 py-3 text-xs tracking-wider text-bone placeholder:text-steel/45 focus:border-bone focus:outline-none"
+                          />
+                          <Button type="submit" variant="chrome" size="md" className="sm:border-l-0">
+                            <Bell size={14} /> Notify Me
+                          </Button>
+                        </div>
+                        {tattooNotifyState.error && (
+                          <p className="mt-2 text-xs text-red-400">{tattooNotifyState.error}</p>
+                        )}
+                      </form>
+                    )}
+
+                    <div className="mt-7 border-t border-steel/15 pt-6">
+                      <Button
+                        type="button"
+                        variant="outline"
+                        size="sm"
+                        onClick={resetFilters}
+                      >
+                        Browse Available Hardware &rarr;
+                      </Button>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            ) : isLoading ? (
               <ProductGridSkeleton
                 count={8}
                 columns="grid-cols-2 md:grid-cols-3 xl:grid-cols-4"

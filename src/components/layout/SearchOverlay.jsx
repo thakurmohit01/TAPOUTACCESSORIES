@@ -9,9 +9,12 @@ import Badge from '../ui/Badge';
 
 const quickCategories = [
   { label: 'All', value: 'all' },
+  { label: 'Rings', value: 'rings' },
+  { label: 'Bracelets', value: 'bracelets' },
+  { label: 'Keychains', value: 'keychains' },
   { label: 'Chains', value: 'chains' },
   { label: 'Lockets', value: 'lockets' },
-  { label: 'Rings', value: 'rings' },
+  { label: 'Tattoos (Soon)', value: 'tattoos' },
 ];
 
 export default function SearchOverlay() {
@@ -98,7 +101,7 @@ export default function SearchOverlay() {
                   type="search"
                   value={query}
                   onChange={(e) => setQuery(e.target.value)}
-                  placeholder="Search Cuban chains, signet rings, black lockets..."
+                  placeholder="Search Crown ring, bracelets, star keychains, chains..."
                   className="w-full bg-transparent text-base sm:text-lg text-bone placeholder:text-steel/45 focus:outline-none"
                 />
                 {query && (
@@ -154,7 +157,25 @@ export default function SearchOverlay() {
                 </button>
               </div>
 
-              {results.length === 0 ? (
+              {activeCat === 'tattoos' ? (
+                <div className="py-12 text-center space-y-3">
+                  <Badge variant="Coming Soon">Coming Soon</Badge>
+                  <p className="font-heading text-2xl uppercase tracking-wider text-bone">
+                    Tattoos Collection — Dropping Soon
+                  </p>
+                  <p className="mx-auto max-w-md text-sm text-steel/75">
+                    Temporary &amp; semi-permanent dark Y2K tattoos are on the way. Visit the
+                    Tattoos page to join the early drop alert list.
+                  </p>
+                  <button
+                    type="button"
+                    onClick={handleViewAll}
+                    className="mt-2 inline-flex items-center gap-2 border border-bone bg-chrome px-5 py-2.5 text-xs font-semibold uppercase tracking-widest text-ink transition-all hover:bg-chrome-bright"
+                  >
+                    View Tattoos Preview <ArrowRight size={14} />
+                  </button>
+                </div>
+              ) : results.length === 0 ? (
                 <div className="py-12 text-center">
                   <p className="font-heading text-2xl uppercase tracking-wider text-bone">
                     No matching hardware

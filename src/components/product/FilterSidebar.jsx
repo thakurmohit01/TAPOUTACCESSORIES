@@ -3,9 +3,12 @@ import { formatCurrency } from '../../utils/formatCurrency';
 
 const categoryOptions = [
   { label: 'All Hardware', value: 'all' },
-  { label: 'Chains', value: 'chains' },
-  { label: 'Lockets & Pendants', value: 'lockets' },
   { label: 'Rings', value: 'rings' },
+  { label: 'Bracelets', value: 'bracelets' },
+  { label: 'Keychains', value: 'keychains' },
+  { label: 'Chains', value: 'chains' },
+  { label: 'Pendants & Lockets', value: 'lockets' },
+  { label: 'Tattoos', value: 'tattoos', comingSoon: true },
 ];
 
 const materialOptions = [
@@ -14,12 +17,6 @@ const materialOptions = [
   { label: '18K Gold Plated', keyword: '18K Gold' },
   { label: 'Black PVD Coating', keyword: 'PVD' },
   { label: 'Black Onyx Inlay', keyword: 'Black Onyx' },
-];
-
-const colorOptions = [
-  { label: 'Silver', hex: '#C0C0C0' },
-  { label: 'Gold', hex: '#D4AF37' },
-  { label: 'Black', hex: '#1F1F1F' },
 ];
 
 export default function FilterSidebar({
@@ -72,7 +69,13 @@ export default function FilterSidebar({
                 }`}
               >
                 <span>{cat.label}</span>
-                {active && <span className="h-1.5 w-1.5 bg-bone" />}
+                {cat.comingSoon ? (
+                  <span className="border border-red-400/50 bg-[#9B0000] px-1.5 py-0.5 text-[9px] font-semibold uppercase tracking-widest text-bone">
+                    Soon
+                  </span>
+                ) : (
+                  active && <span className="h-1.5 w-1.5 bg-bone" />
+                )}
               </button>
             );
           })}
@@ -95,9 +98,9 @@ export default function FilterSidebar({
         <input
           id="price-range-slider"
           type="range"
-          min={900}
+          min={100}
           max={maxCatalogPrice}
-          step={100}
+          step={50}
           value={filters.maxPrice}
           onChange={(e) =>
             onChange({ ...filters, maxPrice: Number(e.target.value) })
@@ -105,39 +108,8 @@ export default function FilterSidebar({
           className="h-1.5 w-full cursor-pointer appearance-none bg-charcoal-light accent-bone"
         />
         <div className="flex justify-between text-[11px] text-steel/65">
-          <span>₹900</span>
+          <span>₹100</span>
           <span>{formatCurrency(maxCatalogPrice)}</span>
-        </div>
-      </div>
-
-      {/* Color */}
-      <div className="space-y-3 border-t border-steel/15 pt-6">
-        <h3 className="text-xs font-semibold uppercase tracking-widest text-bone">
-          Finish / Color
-        </h3>
-        <div className="flex flex-wrap gap-2">
-          {colorOptions.map((color) => {
-            const selected = filters.colors.includes(color.label);
-            return (
-              <button
-                key={color.label}
-                type="button"
-                onClick={() => toggleArrayFilter('colors', color.label)}
-                aria-pressed={selected}
-                className={`inline-flex items-center gap-2 border px-3 py-2 text-xs uppercase tracking-wider transition-all ${
-                  selected
-                    ? 'border-bone bg-charcoal-light text-bone font-semibold'
-                    : 'border-steel/25 bg-ink text-steel hover:border-steel/60'
-                }`}
-              >
-                <span
-                  className="h-3 w-3 border border-steel/50"
-                  style={{ backgroundColor: color.hex }}
-                />
-                {color.label}
-              </button>
-            );
-          })}
         </div>
       </div>
 

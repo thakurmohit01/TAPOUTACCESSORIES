@@ -76,18 +76,39 @@ export default function Footer() {
                 </Link>
               </li>
               <li>
+                <Link to="/shop?category=rings" className="hover:text-bone transition-colors">
+                  Rings
+                </Link>
+              </li>
+              <li>
+                <Link to="/shop?category=bracelets" className="hover:text-bone transition-colors">
+                  Bracelets
+                </Link>
+              </li>
+              <li>
+                <Link to="/shop?category=keychains" className="hover:text-bone transition-colors">
+                  Keychains
+                </Link>
+              </li>
+              <li>
                 <Link to="/shop?category=chains" className="hover:text-bone transition-colors">
                   Chains
                 </Link>
               </li>
               <li>
                 <Link to="/shop?category=lockets" className="hover:text-bone transition-colors">
-                  Lockets & Pendants
+                  Pendants &amp; Lockets
                 </Link>
               </li>
               <li>
-                <Link to="/shop?category=rings" className="hover:text-bone transition-colors">
-                  Signet & Band Rings
+                <Link
+                  to="/shop?category=tattoos"
+                  className="inline-flex items-center gap-2 hover:text-bone transition-colors"
+                >
+                  <span>Tattoos</span>
+                  <span className="border border-red-400/50 bg-[#9B0000] px-1.5 py-0.5 text-[9px] font-semibold leading-none text-bone">
+                    Soon
+                  </span>
                 </Link>
               </li>
             </ul>

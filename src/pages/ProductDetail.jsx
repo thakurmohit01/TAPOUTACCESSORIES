@@ -502,7 +502,15 @@ export default function ProductDetail() {
       <Modal
         isOpen={sizeGuideOpen}
         onClose={() => setSizeGuideOpen(false)}
-        title={product.category === 'rings' ? 'Ring Size Guide (US / India)' : 'Chain & Locket Length Guide'}
+        title={
+          product.category === 'rings'
+            ? 'Ring Size Guide (US / India)'
+            : product.category === 'bracelets'
+              ? 'Bracelet Wrist Size Guide'
+              : product.category === 'keychains'
+                ? 'Keychain Hardware Specifications'
+                : 'Chain & Locket Length Guide'
+        }
       >
         {product.category === 'rings' ? (
           <div className="space-y-4 text-xs text-steel">
@@ -511,27 +519,59 @@ export default function ProductDetail() {
               <thead>
                 <tr className="bg-ink text-bone uppercase tracking-wider">
                   <th className="border border-steel/25 p-2.5">Size</th>
+                  <th className="border border-steel/25 p-2.5">Letter Equiv.</th>
                   <th className="border border-steel/25 p-2.5">Inside Diameter</th>
                   <th className="border border-steel/25 p-2.5">Circumference</th>
                 </tr>
               </thead>
               <tbody>
                 {[
-                  ['7', '17.3 mm', '54.4 mm'],
-                  ['8', '18.1 mm', '57.0 mm'],
-                  ['9', '18.9 mm', '59.5 mm'],
-                  ['10', '19.8 mm', '62.1 mm'],
-                  ['11', '20.6 mm', '64.6 mm'],
-                  ['12', '21.4 mm', '67.2 mm'],
-                ].map(([sz, dia, circ]) => (
+                  ['7', 'S', '17.3 mm', '54.4 mm'],
+                  ['8', 'S / M', '18.1 mm', '57.0 mm'],
+                  ['9', 'M', '18.9 mm', '59.5 mm'],
+                  ['10', 'L', '19.8 mm', '62.1 mm'],
+                  ['11', 'L / XL', '20.6 mm', '64.6 mm'],
+                  ['12', 'XL', '21.4 mm', '67.2 mm'],
+                ].map(([sz, letter, dia, circ]) => (
                   <tr key={sz}>
                     <td className="border border-steel/20 p-2.5 font-semibold text-bone">{sz}</td>
+                    <td className="border border-steel/20 p-2.5 text-bone">{letter}</td>
                     <td className="border border-steel/20 p-2.5">{dia}</td>
                     <td className="border border-steel/20 p-2.5">{circ}</td>
                   </tr>
                 ))}
               </tbody>
             </table>
+          </div>
+        ) : product.category === 'bracelets' ? (
+          <div className="space-y-3 text-xs text-steel">
+            <p>Measure snugly around your wrist bone and add 0.5 in for a comfortable drape:</p>
+            <ul className="space-y-2 border border-steel/20 bg-ink p-4">
+              <li>
+                <strong className="text-bone">7.5 in (19 cm):</strong> Tailored fit for slim to average wrists (6.5&quot;–7.0&quot; wrist).
+              </li>
+              <li>
+                <strong className="text-bone">8 in (20.3 cm):</strong> Our most popular standard men&apos;s streetwear drape (7.0&quot;–7.5&quot; wrist).
+              </li>
+              <li>
+                <strong className="text-bone">8.5 in (21.6 cm):</strong> Relaxed oversized drape or wider wrists (7.5&quot;–8.0&quot; wrist).
+              </li>
+            </ul>
+          </div>
+        ) : product.category === 'keychains' ? (
+          <div className="space-y-3 text-xs text-steel">
+            <p>Precision-cast 316L stainless steel hardware engineered for everyday carry:</p>
+            <ul className="space-y-2 border border-steel/20 bg-ink p-4">
+              <li>
+                <strong className="text-bone">Total Drop Length:</strong> Approx. 95–110 mm including spring clasp and split ring.
+              </li>
+              <li>
+                <strong className="text-bone">Attachment:</strong> Fits standard denim belt loops, tote D-rings, and key fobs.
+              </li>
+              <li>
+                <strong className="text-bone">Finish Care:</strong> Wipe with a microfiber cloth to maintain high-contrast chrome shine.
+              </li>
+            </ul>
           </div>
         ) : (
           <div className="space-y-3 text-xs text-steel">

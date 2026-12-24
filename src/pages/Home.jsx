@@ -19,6 +19,7 @@ import {
   testimonials,
 } from '../data/products';
 import ProductCard from '../components/product/ProductCard';
+import Badge from '../components/ui/Badge';
 import Button from '../components/ui/Button';
 import Rating from '../components/ui/Rating';
 import SEOHead from '../components/ui/SEOHead';
@@ -57,7 +58,7 @@ export default function Home() {
   const [newsletterStatus, setNewsletterStatus] = useState({ submitted: false, error: '' });
 
   const bestSellers = products.filter((p) => p.badge === 'Best Seller');
-  const newArrivals = products.filter((p) => p.isNew);
+  const newArrivals = products.filter((p) => p.isNew).reverse();
 
   const scrollCarousel = (direction) => {
     if (!carouselRef.current) return;
@@ -84,8 +85,8 @@ export default function Home() {
   return (
     <>
       <SEOHead
-        title="Elevate Your Style — Men's Chains, Lockets & Rings"
-        description="TAP OUT ACCESSORIES crafts bold 316L stainless steel chains, lockets, and signet rings for men. Sweatproof, tarnish-resistant streetwear luxury."
+        title="Your Style. Your Vibe. — Rings, Bracelets, Keychains, Chains & Tattoos"
+        description="TAP OUT ACCESSORIES crafts bold 316L stainless steel rings, bracelets, keychains, pendants, and chains. Tattoos collection coming soon."
       />
 
       {/* 1. FULL-WIDTH HERO */}
@@ -127,7 +128,7 @@ export default function Home() {
             </p>
 
             <p className="mt-5 text-xs sm:text-sm font-medium uppercase tracking-[0.3em] text-steel/90">
-              Chain &bull; Locket &bull; Ring &bull; More
+              Rings &bull; Bracelets &bull; Keychains &bull; Chains &bull; Tattoos (Coming Soon)
             </p>
 
             <div className="mt-9 flex flex-wrap items-center gap-4">
@@ -159,7 +160,7 @@ export default function Home() {
           </Link>
         </div>
 
-        <div className="grid grid-cols-1 gap-6 md:grid-cols-3">
+        <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
           {categoryTiles.map((tile, idx) => (
             <motion.div
               key={tile.slug}
@@ -170,7 +171,11 @@ export default function Home() {
             >
               <Link
                 to={`/shop?category=${tile.slug}`}
-                className="group relative block aspect-[4/5] w-full overflow-hidden border border-steel/25 bg-charcoal transition-all duration-300 hover:border-bone hover:shadow-silver-glow-strong"
+                className={`group relative block aspect-[4/5] w-full overflow-hidden border bg-charcoal transition-all duration-300 hover:shadow-silver-glow-strong ${
+                  tile.comingSoon
+                    ? 'border-[#9B0000]/70 hover:border-red-400'
+                    : 'border-steel/25 hover:border-bone'
+                }`}
               >
                 <img
                   src={tile.image}
@@ -178,11 +183,22 @@ export default function Home() {
                   width="900"
                   height="1100"
                   loading="lazy"
-                  className="h-full w-full object-cover transition-transform duration-700 ease-out group-hover:scale-105"
+                  className={`h-full w-full object-cover transition-transform duration-700 ease-out group-hover:scale-105 ${
+                    tile.comingSoon ? 'opacity-80' : ''
+                  }`}
                 />
-                <div className="absolute inset-0 bg-gradient-to-t from-ink via-ink/35 to-transparent" />
+                <div className="absolute inset-0 bg-gradient-to-t from-ink via-ink/40 to-transparent" />
+                {tile.badge && (
+                  <div className="absolute left-4 top-4 z-10">
+                    <Badge variant={tile.badge}>{tile.badge}</Badge>
+                  </div>
+                )}
                 <div className="absolute inset-x-0 bottom-0 p-6 sm:p-8">
-                  <span className="text-[10px] uppercase tracking-[0.25em] text-steel">
+                  <span
+                    className={`text-[10px] uppercase tracking-[0.25em] ${
+                      tile.comingSoon ? 'font-semibold text-red-400' : 'text-steel'
+                    }`}
+                  >
                     {tile.countLabel}
                   </span>
                   <h3 className="mt-1 font-heading text-3xl uppercase tracking-wider text-bone">
@@ -190,7 +206,8 @@ export default function Home() {
                   </h3>
                   <p className="mt-1 text-xs text-steel/85">{tile.subtitle}</p>
                   <span className="mt-4 inline-flex items-center gap-2 border-b border-bone/70 pb-1 text-[11px] font-semibold uppercase tracking-widest text-bone transition-transform group-hover:translate-x-1">
-                    Explore {tile.title} <ArrowRight size={13} />
+                    {tile.comingSoon ? 'Coming Soon — Notify Me' : `Explore ${tile.title}`}{' '}
+                    <ArrowRight size={13} />
                   </span>
                 </div>
               </Link>
