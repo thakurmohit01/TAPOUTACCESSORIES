@@ -16,8 +16,9 @@ const routes = getPrerenderRoutes();
 
 for (const route of routes) {
   const { html, head } = render(route);
+  const normalizedHead = head.replace(/\bhrefLang=/g, 'hreflang=');
   const pageHtml = template
-    .replace('<!--app-head-->', head)
+    .replace('<!--app-head-->', normalizedHead)
     .replace('<!--app-html-->', html);
 
   const outputPath =

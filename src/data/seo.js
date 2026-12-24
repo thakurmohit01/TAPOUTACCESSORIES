@@ -3,6 +3,18 @@ import { products } from './products';
 export const SITE_URL = 'https://tapoutaccessories.vercel.app';
 export const SITE_NAME = 'Tap Out Accessories';
 export const DEFAULT_OG_IMAGE = `${SITE_URL}/images/brand/hero-banner.webp`;
+export const BRAND_LOGO_URL = `${SITE_URL}/logo.png`;
+
+export const LAST_UPDATED_ISO = '2026-12-24';
+export const LAST_UPDATED_DISPLAY = '24 Dec 2026';
+export const LAST_UPDATED_TIMESTAMP = '2026-12-24T12:00:00+05:30';
+
+// TODO: Confirm these exact official social URLs match your live brand profiles
+export const SOCIAL_PROFILES = {
+  instagram: 'https://www.instagram.com/tapoutaccessories',
+  facebook: 'https://www.facebook.com/tapoutaccessories',
+  youtube: 'https://www.youtube.com/@tapoutaccessories',
+};
 
 // Shortened product slugs mapped from their legacy URLs for client-side + Vercel 301 redirects
 export const OLD_SLUG_REDIRECTS = {
@@ -123,6 +135,65 @@ export const CATEGORY_SEO = {
   },
 };
 
+export const HOME_FAQS = [
+  {
+    question: 'Does Tap Out Accessories 316L stainless steel jewelry tarnish or turn skin green?',
+    answer:
+      'No. Every chain, ring, bracelet, keychain, and locket uses a solid 316L surgical-grade stainless steel core with zero nickel or hollow brass. Polished silver, 5x vacuum PVD 18K gold, and matte black PVD finishes are sweatproof and water-resistant for daily wear.',
+  },
+  {
+    question: 'What sizes and chain lengths are available?',
+    answer:
+      'Chains are available in 18 in, 20 in, 22 in, and 24 in drops, while lockets include matching 20 in to 24 in chains. Rings span sizes 7 to 12 (with the Crown Ring in S, M, L, and XL), and bracelets come in 7.5 in, 8 in, and 8.5 in lengths.',
+  },
+  {
+    question: 'How much does shipping cost across India?',
+    answer:
+      'Standard insured courier shipping across India is free on all orders above ₹1,999 and ₹99 flat on orders below ₹1,999. Orders dispatch within 24 hours from our Mumbai fulfillment vault, with priority air dispatch also available at checkout.',
+  },
+  {
+    question: 'What is the return and size exchange policy?',
+    answer:
+      'Tap Out Accessories offers 7-day returns and size exchanges from the date of delivery. Simply keep the accessory unworn with its matte-black protective hardware case and original tags intact and contact our Mumbai support desk to initiate a swap or return.',
+  },
+  {
+    question: 'When will the Tattoos Collection launch?',
+    answer:
+      'The Tap Out Tattoos Collection featuring waterproof dark tribal, cyber-sigilism, and gothic temporary and semi-permanent tattoos is currently marked Coming Soon. Visit the Tattoos page and enter your email address to receive an alert as soon as the debut drop goes live.',
+  },
+];
+
+export function getCatalogComparisonRows() {
+  const categoryDefs = [
+    { slug: 'rings', name: 'Rings', path: '/rings', sizing: 'Sizes 7–12 / S–XL', status: 'In Stock' },
+    { slug: 'bracelets', name: 'Bracelets', path: '/bracelets', sizing: '7.5 in, 8 in, 8.5 in', status: 'In Stock' },
+    { slug: 'keychains', name: 'Keychains', path: '/keychains', sizing: 'Standard Clasp / Carabiner', status: 'In Stock' },
+    { slug: 'chains', name: 'Chains', path: '/chains', sizing: '18 in – 24 in', status: 'In Stock' },
+    { slug: 'lockets', name: 'Pendants & Lockets', path: '/lockets', sizing: '20 in – 24 in Chain', status: 'In Stock' },
+    { slug: 'tattoos', name: 'Tattoos', path: '/tattoos', sizing: 'Temporary & Semi-Permanent', status: 'Coming Soon' },
+  ];
+
+  return categoryDefs.map((cat) => {
+    const items = products.filter((p) => p.category === cat.slug);
+    if (items.length === 0) {
+      return {
+        ...cat,
+        count: 0,
+        priceRange: 'Coming Soon',
+        material: 'Skin-Safe Ink (Upcoming)',
+      };
+    }
+    const min = Math.min(...items.map((p) => p.price));
+    const max = Math.max(...items.map((p) => p.price));
+    return {
+      ...cat,
+      count: items.length,
+      priceRange: min === max ? `₹${min.toLocaleString('en-IN')}` : `₹${min.toLocaleString('en-IN')} – ₹${max.toLocaleString('en-IN')}`,
+      material: '316L Stainless Steel / PVD',
+    };
+  });
+}
+
 export function buildProductTitle(productName) {
   const full = `${productName} | ${SITE_NAME}`;
   if (full.length <= 60) return full;
@@ -144,15 +215,14 @@ export function getOnlineStoreJsonLd() {
 
   return {
     '@context': 'https://schema.org',
-    '@type': 'OnlineStore',
+    '@type': ['OnlineStore', 'Organization'],
     '@id': `${SITE_URL}/#store`,
     name: SITE_NAME,
     url: SITE_URL,
     description:
       'Heavyweight 316L stainless steel chains, rings, bracelets, keychains, and lockets engineered for everyday streetwear in India.',
     image: DEFAULT_OG_IMAGE,
-    // TODO: Replace with dedicated square brand logo image URL when available
-    logo: DEFAULT_OG_IMAGE,
+    logo: BRAND_LOGO_URL,
     priceRange: `₹${minPrice} - ₹${maxPrice}`,
     email: 'support@tapoutaccessories.in',
     telephone: '+91-98204-51920',
@@ -168,8 +238,38 @@ export function getOnlineStoreJsonLd() {
       '@type': 'Country',
       name: 'India',
     },
-    // TODO: Replace placeholder domain URLs with verified Tap Out Accessories social handles
-    sameAs: [],
+    sameAs: Object.values(SOCIAL_PROFILES),
+  };
+}
+
+export function getWebPageJsonLd({ title, description, canonicalUrl }) {
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'WebPage',
+    '@id': `${canonicalUrl}#webpage`,
+    url: canonicalUrl,
+    name: title,
+    description,
+    inLanguage: 'en-IN',
+    dateModified: LAST_UPDATED_ISO,
+    publisher: {
+      '@id': `${SITE_URL}/#store`,
+    },
+  };
+}
+
+export function getFaqJsonLd(faqs) {
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'FAQPage',
+    mainEntity: faqs.map((item) => ({
+      '@type': 'Question',
+      name: item.question,
+      acceptedAnswer: {
+        '@type': 'Answer',
+        text: item.answer,
+      },
+    })),
   };
 }
 

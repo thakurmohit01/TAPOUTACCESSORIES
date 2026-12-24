@@ -4,7 +4,6 @@ import { motion } from 'framer-motion';
 import {
   ArrowLeft,
   ArrowRight,
-  CheckCircle2,
   Droplets,
   Instagram,
   Quote,
@@ -18,6 +17,13 @@ import {
   products,
   testimonials,
 } from '../data/products';
+import {
+  HOME_FAQS,
+  LAST_UPDATED_DISPLAY,
+  LAST_UPDATED_ISO,
+  getCatalogComparisonRows,
+  getFaqJsonLd,
+} from '../data/seo';
 import ProductCard from '../components/product/ProductCard';
 import Badge from '../components/ui/Badge';
 import Button from '../components/ui/Button';
@@ -54,11 +60,11 @@ export default function Home() {
   const isLoading = useSimulatedLoading([], 280);
   const carouselRef = useRef(null);
   const [selectedShot, setSelectedShot] = useState(null);
-  const [newsletterEmail, setNewsletterEmail] = useState('');
-  const [newsletterStatus, setNewsletterStatus] = useState({ submitted: false, error: '' });
 
   const bestSellers = products.filter((p) => p.badge === 'Best Seller');
   const newArrivals = products.filter((p) => p.isNew).reverse();
+  const catalogRows = getCatalogComparisonRows();
+  const faqSchema = getFaqJsonLd(HOME_FAQS);
 
   const scrollCarousel = (direction) => {
     if (!carouselRef.current) return;
@@ -69,25 +75,13 @@ export default function Home() {
     });
   };
 
-  const handleNewsletterSubmit = (e) => {
-    e.preventDefault();
-    if (!newsletterEmail.trim() || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(newsletterEmail)) {
-      setNewsletterStatus({
-        submitted: false,
-        error: 'Please enter a valid email address.',
-      });
-      return;
-    }
-    setNewsletterStatus({ submitted: true, error: '' });
-    setNewsletterEmail('');
-  };
-
   return (
     <>
       <SEOHead
         fullTitle="316L Steel Chains, Rings & Bracelets | Tap Out Accessories"
         description="Shop heavyweight 316L stainless steel chains, rings, bracelets, keychains, and photo lockets at Tap Out Accessories. Free shipping in India above ₹1,999."
         canonicalPath="/"
+        jsonLd={faqSchema}
       />
 
       {/* 1. FULL-WIDTH HERO */}
@@ -96,8 +90,8 @@ export default function Home() {
         <img
           src="/images/brand/hero-banner.webp"
           alt="Heavyweight 316L stainless steel chains, pendants, bracelets, and signet rings arranged on dark slate stone"
-          width="1344"
-          height="756"
+          width="1280"
+          height="720"
           loading="eager"
           fetchpriority="high"
           decoding="async"
@@ -113,12 +107,7 @@ export default function Home() {
         />
 
         <div className="relative z-10 mx-auto w-full max-w-7xl px-4 py-20 sm:px-6 sm:py-24 lg:px-8">
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.45, ease: 'easeOut' }}
-            className="max-w-3xl"
-          >
+          <div className="max-w-3xl">
             <span className="inline-block border border-steel/60 bg-ink/85 px-3.5 py-1.5 text-xs font-medium uppercase tracking-[0.22em] text-bone backdrop-blur-sm">
               316L Surgical Grade Hardware
             </span>
@@ -143,7 +132,7 @@ export default function Home() {
                 Explore Chains
               </Button>
             </div>
-          </motion.div>
+          </div>
         </div>
       </section>
 
@@ -184,8 +173,8 @@ export default function Home() {
                 <img
                   src={tile.image}
                   alt={`${tile.title} collection — ${tile.subtitle}`}
-                  width="720"
-                  height="900"
+                  width="540"
+                  height="675"
                   loading="lazy"
                   decoding="async"
                   className={`h-full w-full object-cover transition-transform duration-700 ease-out group-hover:scale-105 ${
@@ -349,32 +338,101 @@ export default function Home() {
         </div>
       </section>
 
-      {/* 6.5. MATERIAL & SIZING EDITORIAL GUIDE */}
-      <section className="mx-auto max-w-7xl px-4 py-14 sm:px-6 lg:px-8">
+      {/* 6.5. MATERIAL, SIZING & CATALOG COMPARISON GUIDE (EXTRACTABLE STRUCTURE) */}
+      <section className="mx-auto max-w-7xl px-4 py-14 sm:px-6 lg:px-8 space-y-8">
         <div className="grid grid-cols-1 gap-8 border border-steel/20 bg-charcoal/70 p-6 sm:p-10 lg:grid-cols-2">
-          <div className="space-y-3">
+          <div className="space-y-4">
             <p className="text-xs uppercase tracking-[0.25em] text-steel">Material Guide</p>
             <h2 className="font-heading text-2xl uppercase tracking-wider text-bone sm:text-3xl">
               Why 316L Stainless Steel &amp; PVD Matter
             </h2>
             <p className="text-sm leading-relaxed text-steel/90">
               Every chain, signet ring, bracelet, keychain, and photo locket at Tap Out Accessories
-              starts with solid 316L stainless steel rather than hollow brass or zinc alloy. Our
-              gold and matte black styles use vacuum PVD bonding to resist sweat, monsoon humidity,
-              and everyday abrasion without staining skin.
+              starts with solid 316L stainless steel rather than hollow brass or zinc alloy.
             </p>
+            <ul className="list-disc space-y-2 pl-5 text-sm text-bone/90">
+              <li>Solid 316L surgical-grade steel cores resist sweat, rain, and daily wear.</li>
+              <li>5x vacuum PVD 18K gold and matte black coatings resist flaking and skin stains.</li>
+              <li>Hypoallergenic nickel-free finishes engineered for 24/7 streetwear rotation.</li>
+              <li>Free insured shipping across India above ₹1,999 with 7-day returns and exchanges.</li>
+            </ul>
           </div>
-          <div className="space-y-3">
-            <p className="text-xs uppercase tracking-[0.25em] text-steel">Sizing &amp; Stacking</p>
+
+          <div className="space-y-4">
+            <div className="flex flex-wrap items-center justify-between gap-2">
+              <p className="text-xs uppercase tracking-[0.25em] text-steel">Catalog At A Glance</p>
+              <span className="text-[11px] uppercase tracking-wider text-steel/75">
+                Updated{' '}
+                <time dateTime={LAST_UPDATED_ISO} className="text-bone">
+                  {LAST_UPDATED_DISPLAY}
+                </time>
+              </span>
+            </div>
             <h2 className="font-heading text-2xl uppercase tracking-wider text-bone sm:text-3xl">
-              Built For Everyday Streetwear Rotation
+              Categories, Pricing &amp; Sizing Overview
             </h2>
-            <p className="text-sm leading-relaxed text-steel/90">
-              Layer an 18 in or 20 in Cuban or rope chain above a 22 in pendant locket, stack
-              gothic crown and barbed thorn rings across sizes 7–12 or S–XL, and match your wrist
-              drape in 7.5 in to 8.5 in steel bracelets. Orders above ₹1,999 qualify for free
-              shipping across India with 7-day size exchanges and returns.
-            </p>
+            <div className="overflow-x-auto border border-steel/20 bg-ink">
+              <table className="w-full border-collapse text-left text-xs">
+                <thead>
+                  <tr className="border-b border-steel/25 bg-charcoal text-bone uppercase tracking-wider">
+                    <th className="p-3">Category</th>
+                    <th className="p-3">Price Range</th>
+                    <th className="p-3">Sizing</th>
+                    <th className="p-3">Status</th>
+                  </tr>
+                </thead>
+                <tbody className="divide-y divide-steel/15 text-steel">
+                  {catalogRows.map((row) => (
+                    <tr key={row.slug}>
+                      <td className="p-3 font-semibold text-bone">
+                        <Link to={row.path} className="hover:underline underline-offset-4">
+                          {row.name}
+                        </Link>
+                      </td>
+                      <td className="p-3 text-bone/90">{row.priceRange}</td>
+                      <td className="p-3">{row.sizing}</td>
+                      <td className="p-3">
+                        <span
+                          className={
+                            row.status === 'Coming Soon'
+                              ? 'font-semibold text-red-400'
+                              : 'text-steel'
+                          }
+                        >
+                          {row.status}
+                        </span>
+                      </td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* 6.75. FREQUENTLY ASKED QUESTIONS (MATCHES FAQPage JSON-LD) */}
+      <section className="border-t border-steel/15 bg-charcoal/35 py-16 sm:py-20">
+        <div className="mx-auto max-w-5xl px-4 sm:px-6 lg:px-8">
+          <div className="mb-10 text-center">
+            <p className="text-xs uppercase tracking-[0.25em] text-steel">Quick Answers</p>
+            <h2 className="mt-2 font-heading text-3xl uppercase tracking-wider text-bone sm:text-4xl">
+              Frequently Asked Questions
+            </h2>
+          </div>
+
+          <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
+            {HOME_FAQS.map((item) => (
+              <article
+                key={item.question}
+                className="border border-steel/20 bg-charcoal p-6 space-y-2.5"
+              >
+                <h3 className="text-sm font-semibold uppercase tracking-wider text-bone">
+                  {item.question}
+                </h3>
+                <p className="text-sm leading-relaxed text-steel/90">{item.answer}</p>
+              </article>
+            ))}
           </div>
         </div>
       </section>
@@ -446,8 +504,8 @@ export default function Home() {
                 <img
                   src={shot.image}
                   alt={`${shot.caption} styled by ${shot.handle}`}
-                  width="600"
-                  height="600"
+                  width="400"
+                  height="400"
                   loading="lazy"
                   decoding="async"
                   className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-110"
@@ -461,68 +519,6 @@ export default function Home() {
               </button>
             ))}
           </div>
-        </div>
-      </section>
-
-      {/* 9. NEWSLETTER SIGNUP WITH SUCCESS STATE */}
-      <section className="border-t border-steel/20 bg-ink py-16 sm:py-24">
-        <div className="mx-auto max-w-3xl px-4 text-center sm:px-6">
-          <span className="text-xs uppercase tracking-[0.28em] text-steel">
-            Vault Dispatch
-          </span>
-          <h2 className="mt-2 font-heading text-3xl uppercase tracking-wider text-bone sm:text-5xl">
-            Unlock 10% Off Your First Drop
-          </h2>
-          <p className="mx-auto mt-3 max-w-xl text-sm text-steel/80">
-            Join the inner roster for limited small-batch steel drops, restock alerts, and instant
-            welcome code access.
-          </p>
-
-          {newsletterStatus.submitted ? (
-            <motion.div
-              initial={{ opacity: 0, y: 8 }}
-              animate={{ opacity: 1, y: 0 }}
-              className="mx-auto mt-8 flex max-w-md items-center justify-center gap-3 border border-steel/45 bg-charcoal px-6 py-4 text-sm text-bone shadow-silver-glow"
-            >
-              <CheckCircle2 size={18} className="text-bone shrink-0" />
-              <span>
-                Welcome to the roster. Apply code <strong className="tracking-wider">TAPOUT10</strong> at checkout.
-              </span>
-            </motion.div>
-          ) : (
-            <form
-              onSubmit={handleNewsletterSubmit}
-              noValidate
-              className="mx-auto mt-8 max-w-lg"
-            >
-              <div className="flex flex-col gap-3 sm:flex-row sm:gap-0">
-                <label htmlFor="home-newsletter-email" className="sr-only">
-                  Email address
-                </label>
-                <input
-                  id="home-newsletter-email"
-                  type="email"
-                  value={newsletterEmail}
-                  onChange={(e) => {
-                    setNewsletterEmail(e.target.value);
-                    if (newsletterStatus.error) {
-                      setNewsletterStatus({ submitted: false, error: '' });
-                    }
-                  }}
-                  placeholder="ENTER YOUR EMAIL ADDRESS"
-                  className="flex-1 rounded-none border border-steel/40 bg-charcoal px-4 py-3.5 text-xs tracking-wider text-bone placeholder:text-steel/45 focus:border-accent focus:outline-none"
-                />
-                <Button type="submit" variant="chrome" size="lg" className="sm:border-l-0">
-                  Claim 10% Off
-                </Button>
-              </div>
-              {newsletterStatus.error && (
-                <p className="mt-2 text-left text-xs text-red-400">
-                  {newsletterStatus.error}
-                </p>
-              )}
-            </form>
-          )}
         </div>
       </section>
 

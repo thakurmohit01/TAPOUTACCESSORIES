@@ -13,6 +13,7 @@ const Checkout = lazy(() => import('./pages/Checkout'));
 const Wishlist = lazy(() => import('./pages/Wishlist'));
 const About = lazy(() => import('./pages/About'));
 const Contact = lazy(() => import('./pages/Contact'));
+const Privacy = lazy(() => import('./pages/Privacy'));
 const NotFound = lazy(() => import('./pages/NotFound'));
 
 function RouteFallback() {
@@ -40,6 +41,7 @@ export function AppRoutes({ pages }) {
     WishlistPage = Wishlist,
     AboutPage = About,
     ContactPage = Contact,
+    PrivacyPage = Privacy,
     NotFoundPage = NotFound,
   } = pages || {};
 
@@ -67,6 +69,7 @@ export function AppRoutes({ pages }) {
       <Route path="/wishlist" element={<WishlistPage />} />
       <Route path="/about" element={<AboutPage />} />
       <Route path="/contact" element={<ContactPage />} />
+      <Route path="/privacy" element={<PrivacyPage />} />
       <Route path="*" element={<NotFoundPage />} />
     </Routes>
   );
@@ -77,13 +80,9 @@ export default function App({ pages } = {}) {
     <>
       <ScrollToTop />
       <Layout>
-        {pages ? (
+        <Suspense fallback={<RouteFallback />}>
           <AppRoutes pages={pages} />
-        ) : (
-          <Suspense fallback={<RouteFallback />}>
-            <AppRoutes />
-          </Suspense>
-        )}
+        </Suspense>
       </Layout>
     </>
   );

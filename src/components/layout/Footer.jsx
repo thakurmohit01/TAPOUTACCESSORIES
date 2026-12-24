@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { ArrowRight, CheckCircle2, Facebook, Instagram, Youtube } from 'lucide-react';
 import Logo from '../ui/Logo';
+import { LAST_UPDATED_DISPLAY, LAST_UPDATED_ISO, SOCIAL_PROFILES } from '../../data/seo';
 
 const paymentMethods = ['UPI', 'VISA', 'MASTERCARD', 'RUPAY', 'COD'];
 
@@ -27,16 +28,16 @@ export default function Footer() {
         <div className="grid grid-cols-1 gap-10 md:grid-cols-2 lg:grid-cols-12">
           {/* Column 1: Brand Blurb */}
           <div className="lg:col-span-4 space-y-4">
-            <Logo />
+            <Logo idSuffix="footer" />
             <p className="font-script text-2xl text-bone/90">Elevate Your Style</p>
             <p className="text-sm leading-relaxed text-steel/80 max-w-sm">
               Engineered from solid 316L surgical-grade stainless steel. Heavyweight chains,
               precision lockets, and architectural rings built to outlast sweat, rain, and routine.
             </p>
-            {/* TODO: Replace generic social domains with verified Tap Out Accessories profile URLs */}
+            {/* TODO: Confirm these official social profile handles match your live accounts */}
             <div className="flex items-center gap-3 pt-2">
               <a
-                href="https://instagram.com"
+                href={SOCIAL_PROFILES.instagram}
                 target="_blank"
                 rel="noreferrer"
                 aria-label="TAP OUT ACCESSORIES on Instagram"
@@ -45,7 +46,7 @@ export default function Footer() {
                 <Instagram size={17} />
               </a>
               <a
-                href="https://facebook.com"
+                href={SOCIAL_PROFILES.facebook}
                 target="_blank"
                 rel="noreferrer"
                 aria-label="TAP OUT ACCESSORIES on Facebook"
@@ -54,7 +55,7 @@ export default function Footer() {
                 <Facebook size={17} />
               </a>
               <a
-                href="https://youtube.com"
+                href={SOCIAL_PROFILES.youtube}
                 target="_blank"
                 rel="noreferrer"
                 aria-label="TAP OUT ACCESSORIES on YouTube"
@@ -141,6 +142,11 @@ export default function Footer() {
                   Shopping Bag
                 </Link>
               </li>
+              <li>
+                <Link to="/privacy" className="inline-flex min-h-[44px] items-center hover:text-bone transition-colors">
+                  Privacy Policy
+                </Link>
+              </li>
             </ul>
           </div>
 
@@ -188,11 +194,23 @@ export default function Footer() {
           </div>
         </div>
 
-        {/* Bottom Bar: Copyright + Visual Payment Row */}
+        {/* Bottom Bar: Copyright, Freshness & Visual Payment Row */}
         <div className="mt-12 flex flex-col items-center justify-between gap-4 border-t border-steel/15 pt-8 sm:flex-row">
-          <p className="text-xs tracking-wider text-steel/70">
-            &copy; {new Date().getFullYear()} TAP OUT ACCESSORIES. All rights reserved. Built in India.
-          </p>
+          <div className="space-y-1 text-center sm:text-left">
+            <p className="text-xs tracking-wider text-steel/80">
+              &copy; {new Date().getFullYear()} TAP OUT ACCESSORIES (Mumbai, India). All rights reserved.
+            </p>
+            <p className="text-[11px] tracking-wider text-steel/70">
+              Last updated:{' '}
+              <time dateTime={LAST_UPDATED_ISO} className="text-bone/90">
+                {LAST_UPDATED_DISPLAY}
+              </time>{' '}
+              &bull;{' '}
+              <Link to="/privacy" className="underline underline-offset-4 hover:text-bone">
+                Privacy Policy
+              </Link>
+            </p>
+          </div>
           <div className="flex flex-wrap items-center gap-2" aria-label="Supported payment methods">
             {paymentMethods.map((method) => (
               <span

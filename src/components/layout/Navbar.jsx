@@ -77,7 +77,7 @@ export default function Navbar() {
             >
               <Menu size={20} />
             </button>
-            <Logo className="min-w-0" />
+            <Logo className="min-w-0" idSuffix="header" />
           </div>
 
           {/* Center: Desktop Navigation Links */}

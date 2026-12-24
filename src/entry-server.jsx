@@ -17,6 +17,7 @@ import Checkout from './pages/Checkout';
 import Wishlist from './pages/Wishlist';
 import About from './pages/About';
 import Contact from './pages/Contact';
+import Privacy from './pages/Privacy';
 import NotFound from './pages/NotFound';
 
 const staticPages = {
@@ -28,6 +29,7 @@ const staticPages = {
   WishlistPage: Wishlist,
   AboutPage: About,
   ContactPage: Contact,
+  PrivacyPage: Privacy,
   NotFoundPage: NotFound,
 };
 
@@ -38,6 +40,7 @@ export function getPrerenderRoutes() {
     ...VALID_CATEGORIES.map((cat) => `/${cat}`),
     '/about',
     '/contact',
+    '/privacy',
   ];
   const productRoutes = products.map((p) => `/product/${p.slug}`);
   return [...staticRoutes, ...productRoutes];
