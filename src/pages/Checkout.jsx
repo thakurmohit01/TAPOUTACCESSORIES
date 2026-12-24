@@ -36,7 +36,6 @@ export default function Checkout() {
     subtotal,
     discountAmount,
     shippingCost,
-    grandTotal,
     clearCart,
   } = useCart();
 
@@ -120,7 +119,12 @@ export default function Checkout() {
   if (confirmedOrder) {
     return (
       <>
-        <SEOHead title="Order Confirmed" />
+        <SEOHead
+          fullTitle="Order Confirmed | Tap Out Accessories"
+          description="Your Tap Out Accessories order confirmation summary."
+          canonicalPath="/checkout"
+          noindex
+        />
         <div className="mx-auto max-w-2xl px-4 py-16 sm:px-6">
           <motion.div
             initial={{ opacity: 0, y: 18 }}
@@ -207,7 +211,12 @@ export default function Checkout() {
   if (items.length === 0) {
     return (
       <>
-        <SEOHead title="Checkout" />
+        <SEOHead
+          fullTitle="Checkout | Tap Out Accessories"
+          description="Complete your Tap Out Accessories checkout with UPI, card, or Cash on Delivery across India."
+          canonicalPath="/checkout"
+          noindex
+        />
         <div className="mx-auto max-w-xl px-4 py-20 text-center">
           <h1 className="font-heading text-3xl uppercase tracking-wider text-bone">
             Nothing To Check Out Yet
@@ -225,7 +234,12 @@ export default function Checkout() {
 
   return (
     <>
-      <SEOHead title="Checkout" />
+      <SEOHead
+        fullTitle="Secure Checkout | Tap Out Accessories"
+        description="Complete your Tap Out Accessories checkout with UPI, card, or Cash on Delivery across India."
+        canonicalPath="/checkout"
+        noindex
+      />
 
       <div className="mx-auto max-w-7xl px-4 py-10 sm:px-6 lg:px-8">
         <div className="mb-8">

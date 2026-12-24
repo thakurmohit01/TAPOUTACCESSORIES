@@ -37,8 +37,9 @@ export default function Contact() {
   return (
     <>
       <SEOHead
-        title="Contact Us"
-        description="Get in touch with TAP OUT ACCESSORIES for chain length sizing advice, order tracking, bulk styling inquiries, or 7-day exchanges."
+        fullTitle="Contact & Sizing Support | Tap Out Accessories"
+        description="Contact Tap Out Accessories in Mumbai for chain length and ring sizing advice, order support, or 7-day size exchanges and returns."
+        canonicalPath="/contact"
       />
 
       <div className="mx-auto max-w-7xl px-4 py-14 sm:px-6 lg:px-8">

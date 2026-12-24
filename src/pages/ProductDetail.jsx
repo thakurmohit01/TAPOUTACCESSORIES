@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useState } from 'react';
-import { Link, useNavigate, useParams } from 'react-router-dom';
+import { Link, Navigate, useNavigate, useParams } from 'react-router-dom';
 import {
   CheckCircle2,
   ChevronRight,
@@ -11,6 +11,14 @@ import {
   Zap,
 } from 'lucide-react';
 import { productReviews, products } from '../data/products';
+import {
+  CATEGORY_SEO,
+  OLD_SLUG_REDIRECTS,
+  buildProductDescription,
+  buildProductTitle,
+  getBreadcrumbJsonLd,
+  getProductJsonLd,
+} from '../data/seo';
 import { formatCurrency, getDiscountPercent } from '../utils/formatCurrency';
 import { useCart } from '../context/CartContext';
 import { useWishlist } from '../context/WishlistContext';
@@ -62,10 +70,18 @@ export default function ProductDetail() {
     return [...sameCategory, ...others].slice(0, 4);
   }, [product]);
 
+  if (OLD_SLUG_REDIRECTS[slug]) {
+    return <Navigate to={`/product/${OLD_SLUG_REDIRECTS[slug]}`} replace />;
+  }
+
   if (!product) {
     return (
       <div className="mx-auto max-w-3xl px-4 py-24 text-center">
-        <SEOHead title="Product Not Found" />
+        <SEOHead
+          title="Product Not Found"
+          description="The requested accessory is no longer available in the Tap Out Accessories catalog."
+          noindex
+        />
         <h1 className="font-heading text-4xl uppercase tracking-wider text-bone">
           Hardware Not Found
         </h1>
@@ -81,6 +97,14 @@ export default function ProductDetail() {
 
   const saved = isInWishlist(product.id);
   const discount = getDiscountPercent(product.price, product.comparePrice);
+  const categoryMeta = CATEGORY_SEO[product.category] || CATEGORY_SEO.all;
+  const productSchema = getProductJsonLd(product);
+  const breadcrumbSchema = getBreadcrumbJsonLd([
+    { name: 'Home', path: '/' },
+    { name: 'Shop', path: '/shop' },
+    { name: categoryMeta.heading, path: categoryMeta.path },
+    { name: product.name, path: `/product/${product.slug}` },
+  ]);
 
   const handleMouseMove = (e) => {
     const rect = e.currentTarget.getBoundingClientRect();
@@ -164,7 +188,14 @@ export default function ProductDetail() {
 
   return (
     <>
-      <SEOHead title={product.name} description={product.description} />
+      <SEOHead
+        fullTitle={buildProductTitle(product.name)}
+        description={buildProductDescription(product)}
+        canonicalPath={`/product/${product.slug}`}
+        image={product.images[0]}
+        type="product"
+        jsonLd={[productSchema, breadcrumbSchema]}
+      />
 
       <div className="mx-auto max-w-7xl px-4 py-8 sm:px-6 lg:px-8">
         {/* Breadcrumbs */}
@@ -180,8 +211,8 @@ export default function ProductDetail() {
             Shop
           </Link>
           <ChevronRight size={13} />
-          <Link to={`/shop?category=${product.category}`} className="hover:text-bone">
-            {product.category}
+          <Link to={categoryMeta.path} className="hover:text-bone">
+            {categoryMeta.heading}
           </Link>
           <ChevronRight size={13} />
           <span className="text-bone font-medium truncate max-w-[220px] sm:max-w-none">
@@ -209,9 +240,11 @@ export default function ProductDetail() {
                 >
                   <img
                     src={img}
-                    alt={`${product.name} thumbnail ${idx + 1}`}
+                    alt={`${product.name} in ${product.material} — studio view ${idx + 1}`}
                     width="80"
                     height="80"
+                    loading="lazy"
+                    decoding="async"
                     className="h-full w-full object-cover"
                   />
                 </button>
@@ -228,9 +261,12 @@ export default function ProductDetail() {
             >
               <img
                 src={product.images[activeImage]}
-                alt={product.name}
+                alt={`${product.name} crafted from ${product.material} in ${product.color} finish`}
                 width="800"
                 height="800"
+                loading="eager"
+                fetchpriority="high"
+                decoding="async"
                 style={{
                   transformOrigin: zoomStyle.transformOrigin,
                   transform: zoomStyle.zoomed ? 'scale(1.65)' : 'scale(1)',
@@ -303,6 +339,28 @@ export default function ProductDetail() {
 
             <p className="text-sm leading-relaxed text-steel">{product.description}</p>
 
+            {/* Visible Key Specs for Shoppers & Search Engines */}
+            <div className="border border-steel/15 bg-charcoal/70 p-4 space-y-2.5">
+              <h2 className="text-xs font-semibold uppercase tracking-widest text-bone">
+                Key Highlights
+              </h2>
+              <ul className="list-disc space-y-1 pl-5 text-xs leading-relaxed text-steel/90">
+                {product.features.map((feat) => (
+                  <li key={feat}>{feat}</li>
+                ))}
+              </ul>
+              <dl className="grid grid-cols-2 gap-2 border-t border-steel/15 pt-2.5 text-xs">
+                <div>
+                  <dt className="text-steel/70 uppercase tracking-wider text-[10px]">Material</dt>
+                  <dd className="text-bone font-medium">{product.material}</dd>
+                </div>
+                <div>
+                  <dt className="text-steel/70 uppercase tracking-wider text-[10px]">Finish</dt>
+                  <dd className="text-bone font-medium">{product.color}</dd>
+                </div>
+              </dl>
+            </div>
+
             {/* Option Selector (Chain Length / Locket Chain Length / Ring Size) */}
             {product.options && (
               <div className="space-y-3">
@@ -314,7 +372,7 @@ export default function ProductDetail() {
                   <button
                     type="button"
                     onClick={() => setSizeGuideOpen(true)}
-                    className="inline-flex items-center gap-1.5 text-xs uppercase tracking-wider text-accent hover:text-bone transition-colors"
+                    className="inline-flex min-h-[44px] items-center gap-1.5 px-2 text-xs uppercase tracking-wider text-accent hover:text-bone transition-colors"
                   >
                     <Ruler size={13} /> Size Guide
                   </button>
@@ -329,7 +387,7 @@ export default function ProductDetail() {
                         type="button"
                         onClick={() => setSelectedOption(val)}
                         aria-pressed={active}
-                        className={`min-w-[64px] border px-4 py-2.5 text-xs font-semibold uppercase tracking-widest transition-all ${
+                        className={`min-h-[44px] min-w-[64px] border px-4 py-2.5 text-xs font-semibold uppercase tracking-widest transition-all ${
                           active
                             ? 'border-bone bg-bone text-ink shadow-silver-glow'
                             : 'border-steel/30 bg-charcoal text-steel hover:border-bone hover:text-bone'

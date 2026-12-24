@@ -7,10 +7,13 @@
     scroll-behavior: smooth;
     background-color: #0A0A0A;
     color: #F5F5F5;
+    overflow-x: clip;
+    max-width: 100%;
   }
 
   body {
-    overflow-x: hidden;
+    overflow-x: clip;
+    max-width: 100%;
     min-height: 100vh;
   }
 

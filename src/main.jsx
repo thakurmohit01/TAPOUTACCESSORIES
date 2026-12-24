@@ -8,7 +8,8 @@ import { CartProvider } from './context/CartContext';
 import { WishlistProvider } from './context/WishlistContext';
 import './index.css';
 
-ReactDOM.createRoot(document.getElementById('root')).render(
+const rootEl = document.getElementById('root');
+const appTree = (
   <React.StrictMode>
     <HelmetProvider>
       <BrowserRouter>
@@ -23,3 +24,13 @@ ReactDOM.createRoot(document.getElementById('root')).render(
     </HelmetProvider>
   </React.StrictMode>
 );
+
+const hasPrerenderedContent =
+  rootEl.hasChildNodes() &&
+  !rootEl.innerHTML.trim().startsWith('<!--app-html-->');
+
+if (hasPrerenderedContent) {
+  ReactDOM.hydrateRoot(rootEl, appTree);
+} else {
+  ReactDOM.createRoot(rootEl).render(appTree);
+}

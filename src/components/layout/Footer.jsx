@@ -33,13 +33,14 @@ export default function Footer() {
               Engineered from solid 316L surgical-grade stainless steel. Heavyweight chains,
               precision lockets, and architectural rings built to outlast sweat, rain, and routine.
             </p>
+            {/* TODO: Replace generic social domains with verified Tap Out Accessories profile URLs */}
             <div className="flex items-center gap-3 pt-2">
               <a
                 href="https://instagram.com"
                 target="_blank"
                 rel="noreferrer"
                 aria-label="TAP OUT ACCESSORIES on Instagram"
-                className="flex h-10 w-10 items-center justify-center border border-steel/25 bg-ink text-steel transition-all hover:border-bone hover:text-bone hover:shadow-silver-glow"
+                className="flex h-11 w-11 items-center justify-center border border-steel/25 bg-ink text-steel transition-all hover:border-bone hover:text-bone hover:shadow-silver-glow"
               >
                 <Instagram size={17} />
               </a>
@@ -48,7 +49,7 @@ export default function Footer() {
                 target="_blank"
                 rel="noreferrer"
                 aria-label="TAP OUT ACCESSORIES on Facebook"
-                className="flex h-10 w-10 items-center justify-center border border-steel/25 bg-ink text-steel transition-all hover:border-bone hover:text-bone hover:shadow-silver-glow"
+                className="flex h-11 w-11 items-center justify-center border border-steel/25 bg-ink text-steel transition-all hover:border-bone hover:text-bone hover:shadow-silver-glow"
               >
                 <Facebook size={17} />
               </a>
@@ -57,7 +58,7 @@ export default function Footer() {
                 target="_blank"
                 rel="noreferrer"
                 aria-label="TAP OUT ACCESSORIES on YouTube"
-                className="flex h-10 w-10 items-center justify-center border border-steel/25 bg-ink text-steel transition-all hover:border-bone hover:text-bone hover:shadow-silver-glow"
+                className="flex h-11 w-11 items-center justify-center border border-steel/25 bg-ink text-steel transition-all hover:border-bone hover:text-bone hover:shadow-silver-glow"
               >
                 <Youtube size={17} />
               </a>
@@ -69,41 +70,41 @@ export default function Footer() {
             <h3 className="font-heading text-lg uppercase tracking-wider text-bone">
               Categories
             </h3>
-            <ul className="space-y-2.5 text-xs uppercase tracking-widest">
+            <ul className="space-y-1 text-xs uppercase tracking-widest">
               <li>
-                <Link to="/shop" className="hover:text-bone transition-colors">
+                <Link to="/shop" className="inline-flex min-h-[44px] items-center hover:text-bone transition-colors">
                   All Hardware
                 </Link>
               </li>
               <li>
-                <Link to="/shop?category=rings" className="hover:text-bone transition-colors">
+                <Link to="/rings" className="inline-flex min-h-[44px] items-center hover:text-bone transition-colors">
                   Rings
                 </Link>
               </li>
               <li>
-                <Link to="/shop?category=bracelets" className="hover:text-bone transition-colors">
+                <Link to="/bracelets" className="inline-flex min-h-[44px] items-center hover:text-bone transition-colors">
                   Bracelets
                 </Link>
               </li>
               <li>
-                <Link to="/shop?category=keychains" className="hover:text-bone transition-colors">
+                <Link to="/keychains" className="inline-flex min-h-[44px] items-center hover:text-bone transition-colors">
                   Keychains
                 </Link>
               </li>
               <li>
-                <Link to="/shop?category=chains" className="hover:text-bone transition-colors">
+                <Link to="/chains" className="inline-flex min-h-[44px] items-center hover:text-bone transition-colors">
                   Chains
                 </Link>
               </li>
               <li>
-                <Link to="/shop?category=lockets" className="hover:text-bone transition-colors">
+                <Link to="/lockets" className="inline-flex min-h-[44px] items-center hover:text-bone transition-colors">
                   Pendants &amp; Lockets
                 </Link>
               </li>
               <li>
                 <Link
-                  to="/shop?category=tattoos"
-                  className="inline-flex items-center gap-2 hover:text-bone transition-colors"
+                  to="/tattoos"
+                  className="inline-flex min-h-[44px] items-center gap-2 hover:text-bone transition-colors"
                 >
                   <span>Tattoos</span>
                   <span className="border border-red-400/50 bg-[#9B0000] px-1.5 py-0.5 text-[9px] font-semibold leading-none text-bone">
@@ -119,24 +120,24 @@ export default function Footer() {
             <h3 className="font-heading text-lg uppercase tracking-wider text-bone">
               Quick Links
             </h3>
-            <ul className="space-y-2.5 text-xs uppercase tracking-widest">
+            <ul className="space-y-1 text-xs uppercase tracking-widest">
               <li>
-                <Link to="/about" className="hover:text-bone transition-colors">
+                <Link to="/about" className="inline-flex min-h-[44px] items-center hover:text-bone transition-colors">
                   Our Story
                 </Link>
               </li>
               <li>
-                <Link to="/contact" className="hover:text-bone transition-colors">
+                <Link to="/contact" className="inline-flex min-h-[44px] items-center hover:text-bone transition-colors">
                   Contact & Support
                 </Link>
               </li>
               <li>
-                <Link to="/wishlist" className="hover:text-bone transition-colors">
+                <Link to="/wishlist" className="inline-flex min-h-[44px] items-center hover:text-bone transition-colors">
                   Saved Wishlist
                 </Link>
               </li>
               <li>
-                <Link to="/cart" className="hover:text-bone transition-colors">
+                <Link to="/cart" className="inline-flex min-h-[44px] items-center hover:text-bone transition-colors">
                   Shopping Bag
                 </Link>
               </li>
@@ -176,7 +177,7 @@ export default function Footer() {
                   <button
                     type="submit"
                     aria-label="Subscribe to newsletter"
-                    className="flex items-center justify-center border border-l-0 border-bone/60 bg-chrome px-4 text-ink transition-all hover:bg-chrome-bright"
+                    className="flex min-h-[44px] min-w-[48px] items-center justify-center border border-l-0 border-bone/60 bg-chrome px-4 text-ink transition-all hover:bg-chrome-bright"
                   >
                     <ArrowRight size={17} />
                   </button>

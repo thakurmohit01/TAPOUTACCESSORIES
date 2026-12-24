@@ -1,0 +1,234 @@
+import { products } from './products';
+
+export const SITE_URL = 'https://tapoutaccessories.vercel.app';
+export const SITE_NAME = 'Tap Out Accessories';
+export const DEFAULT_OG_IMAGE = `${SITE_URL}/images/brand/hero-banner.webp`;
+
+// Shortened product slugs mapped from their legacy URLs for client-side + Vercel 301 redirects
+export const OLD_SLUG_REDIRECTS = {
+  'military-dog-tag-pendant-with-ball-chain': 'military-dog-tag-pendant',
+  'cross-pendant-with-rope-chain': 'cross-pendant-chain',
+  'signet-ring-with-t-emblem-silver': 't-emblem-signet-ring',
+  'gothic-ornate-cross-pendant-chain': 'gothic-cross-pendant',
+  'gothic-cross-carabiner-keychain': 'gothic-cross-keychain',
+};
+
+export const VALID_CATEGORIES = [
+  'chains',
+  'lockets',
+  'rings',
+  'bracelets',
+  'keychains',
+  'tattoos',
+];
+
+export const CATEGORY_SEO = {
+  all: {
+    path: '/shop',
+    heading: 'All Hardware',
+    title: 'Shop All 316L Steel Jewelry | Tap Out Accessories',
+    description:
+      'Browse heavyweight 316L stainless steel chains, signet rings, gothic bracelets, metal keychains, and photo lockets. Free shipping in India above ₹1,999.',
+    intro:
+      'Explore the complete Tap Out Accessories catalog crafted from solid 316L stainless steel, 18K PVD gold plating, and matte black PVD coatings.',
+    guideHeading: 'Built From 316L Stainless Steel & PVD Hardware',
+    guideParagraphs: [
+      'Every piece in the Tap Out Accessories catalog is forged from stainless steel cores rather than hollow brass or zinc alloys. Available finishes include polished silver 316L steel, 5x vacuum-bonded 18K gold plating, and matte black PVD.',
+      'Use the category, price, material, and stock filters to narrow down lengths from 18 to 24 inches for chains, US/India sizes 7 to 12 or S–XL for rings, and 7.5 to 8.5 inches for bracelets. Orders above ₹1,999 ship free across India with 7-day returns.',
+    ],
+  },
+  chains: {
+    path: '/chains',
+    heading: 'Chains',
+    title: 'Heavyweight 316L Steel Chains | Tap Out Accessories',
+    description:
+      'Shop solid 316L stainless steel Cuban link, diamond-cut rope, 18K gold-plated Figaro, and matte black curb chains in 18" to 24" lengths.',
+    intro:
+      'Solid-link stainless steel chains engineered for daily wear—available in Cuban, braided rope, Figaro, and matte black curb silhouettes.',
+    guideHeading: 'Choosing Your Chain Length & Finish',
+    guideParagraphs: [
+      'All Tap Out chains are offered in 18 in, 20 in, 22 in, and 24 in drops. An 18 in chain sits cleanly along the collarbone, 20 in rests just below a crewneck collar for everyday wear, and 22 in or 24 in layers easily over heavier tees or hoodies.',
+      'Choose brushed or polished 316L stainless steel for classic chrome contrast, 5x PVD 18K gold plating for warm tone, or matte black PVD for low-glare monochrome styling.',
+    ],
+  },
+  rings: {
+    path: '/rings',
+    heading: 'Rings',
+    title: "Men's 316L Steel Rings | Tap Out Accessories",
+    description:
+      'Discover gothic crown rings, barbed thorn bands, skull emblems, T-monogram signets, and chrome spinner rings in solid 316L stainless steel.',
+    intro:
+      'Statement signets, gothic crowns, barbed thorn bands, and kinetic spinners machined from hypoallergenic 316L stainless steel.',
+    guideHeading: 'Ring Sizing & Comfort-Fit Care',
+    guideParagraphs: [
+      'Most Tap Out rings come in sizes 7 through 12 (with select gothic drops such as the Crown Ring offered in S, M, L, and XL). Wrap a narrow paper strip around the base of your finger and compare the millimeter circumference against the size chart on any product page.',
+      'Surgical-grade 316L stainless steel resists tarnish and everyday handwashing without turning skin green. Rinse and wipe with a soft microfiber cloth to keep oxidized recesses and polished edges crisp.',
+    ],
+  },
+  bracelets: {
+    path: '/bracelets',
+    heading: 'Bracelets',
+    title: 'Gothic & Chrome Steel Bracelets | Tap Out Accessories',
+    description:
+      'Shop heavyweight gothic chain bracelets, barbed thorn wire cuffs, and tactical clasp link bracelets in 316L stainless steel (7.5" to 8.5").',
+    intro:
+      'Heavy wrist hardware crafted in oxidized silver and polished chrome 316L steel, sized in 7.5 in, 8 in, and 8.5 in lengths.',
+    guideHeading: 'Finding the Right Bracelet Fit',
+    guideParagraphs: [
+      'Measure snugly around your wrist bone and add roughly 0.5 inches for comfortable articulation. Choose 7.5 in for slimmer wrists, 8 in for a standard everyday drape, or 8.5 in for a looser fit or wider wrists.',
+      'Each bracelet uses solid 316L stainless steel links and reinforced clasps built to pair solo or stacked alongside a watch.',
+    ],
+  },
+  keychains: {
+    path: '/keychains',
+    heading: 'Keychains',
+    title: 'Y2K Metal & Chrome Keychains | Tap Out Accessories',
+    description:
+      'Shop solid 316L steel Y2K chrome star keychains and gothic cross carabiner keychains built for denim belt loops, bags, and everyday carry.',
+    intro:
+      'Solid stainless steel Y2K star and gothic cross keychains with heavy-gauge clasps built for belt loops, bags, and daily carry.',
+    guideHeading: 'Everyday Carry Metal Hardware',
+    guideParagraphs: [
+      'Unlike thin novelty zinc clips, Tap Out keychains are cast from corrosion-resistant 316L stainless steel with weighted pendants and spring-loaded clasps or carabiners.',
+      'Available in polished chrome, oxidized silver, and matte black finishes to match your rings, chains, and bracelets.',
+    ],
+  },
+  lockets: {
+    path: '/lockets',
+    heading: 'Pendants & Lockets',
+    title: 'Steel Pendants & Photo Lockets | Tap Out Accessories',
+    description:
+      'Shop stainless steel Gothic "T" photo lockets, ornate cross pendants, military dog tags, and matte black shield lockets with matching chains.',
+    intro:
+      'Hinged keepsake photo lockets, ornate gothic crosses, and brushed steel pendants paired with matching stainless steel chains.',
+    guideHeading: 'Pendant & Locket Pairing Guide',
+    guideParagraphs: [
+      'Every pendant and locket ships bundled with a matching stainless steel chain in your choice of 20 in, 22 in, or 24 in length. Select 20 in for upper-chest placement or 22 in–24 in to stack beneath a shorter Cuban or rope chain.',
+      'Our hinged photo lockets feature snap-lock steel chambers and deep-relief oxidized engravings engineered for daily wear.',
+    ],
+  },
+  tattoos: {
+    path: '/tattoos',
+    heading: 'Tattoos',
+    title: 'Tattoos Collection (Coming Soon) | Tap Out Accessories',
+    description:
+      'Dark tribal, cyber-sigilism, and gothic temporary & semi-permanent tattoos are coming soon to Tap Out Accessories. Join the launch alert list.',
+    intro:
+      'Art that becomes part of your style—our upcoming dark Y2K temporary and semi-permanent tattoo collection is currently in production.',
+    guideHeading: 'Upcoming Tattoos Collection',
+    guideParagraphs: [
+      'The Tap Out Tattoos Collection will introduce waterproof dark tribal, cyber-sigilism, and gothic artwork designed to pair with our stainless steel jewelry.',
+      'Sign up with your email above to receive a notification as soon as the debut tattoo drop goes live. TODO: Add confirmed launch date, pack sizes, and pricing once finalized.',
+    ],
+  },
+};
+
+export function buildProductTitle(productName) {
+  const full = `${productName} | ${SITE_NAME}`;
+  if (full.length <= 60) return full;
+  const shortBrand = `${productName} | Tap Out`;
+  if (shortBrand.length <= 60) return shortBrand;
+  return `${productName.slice(0, 48).trim()} | Tap Out`;
+}
+
+export function buildProductDescription(product) {
+  const base = `${product.name} in ${product.material} — ₹${product.price}. ${product.description}`;
+  if (base.length <= 158) return base;
+  return `${base.slice(0, 155).trim()}...`;
+}
+
+export function getOnlineStoreJsonLd() {
+  const prices = products.map((p) => p.price);
+  const minPrice = Math.min(...prices);
+  const maxPrice = Math.max(...prices);
+
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'OnlineStore',
+    '@id': `${SITE_URL}/#store`,
+    name: SITE_NAME,
+    url: SITE_URL,
+    description:
+      'Heavyweight 316L stainless steel chains, rings, bracelets, keychains, and lockets engineered for everyday streetwear in India.',
+    image: DEFAULT_OG_IMAGE,
+    // TODO: Replace with dedicated square brand logo image URL when available
+    logo: DEFAULT_OG_IMAGE,
+    priceRange: `₹${minPrice} - ₹${maxPrice}`,
+    email: 'support@tapoutaccessories.in',
+    telephone: '+91-98204-51920',
+    address: {
+      '@type': 'PostalAddress',
+      streetAddress: 'Unit 14, Industrial Estate, Lower Parel',
+      addressLocality: 'Mumbai',
+      addressRegion: 'Maharashtra',
+      postalCode: '400013',
+      addressCountry: 'IN',
+    },
+    areaServed: {
+      '@type': 'Country',
+      name: 'India',
+    },
+    // TODO: Replace placeholder domain URLs with verified Tap Out Accessories social handles
+    sameAs: [],
+  };
+}
+
+export function getProductJsonLd(product) {
+  const productUrl = `${SITE_URL}/product/${product.slug}`;
+  const schema = {
+    '@context': 'https://schema.org',
+    '@type': 'Product',
+    name: product.name,
+    description: product.description,
+    sku: product.id,
+    image: product.images.map((img) => `${SITE_URL}${img}`),
+    material: product.material,
+    color: product.color,
+    category: CATEGORY_SEO[product.category]?.heading || product.category,
+    brand: {
+      '@type': 'Brand',
+      name: SITE_NAME,
+    },
+    offers: {
+      '@type': 'Offer',
+      url: productUrl,
+      priceCurrency: 'INR',
+      price: String(product.price),
+      availability: product.inStock
+        ? 'https://schema.org/InStock'
+        : 'https://schema.org/OutOfStock',
+      itemCondition: 'https://schema.org/NewCondition',
+      seller: {
+        '@type': 'Organization',
+        name: SITE_NAME,
+      },
+    },
+  };
+
+  // Uses existing catalog rating fields from src/data/products.js.
+  // TODO: Replace static rating/reviewCount with verified customer reviews once connected to a backend.
+  if (typeof product.rating === 'number' && typeof product.reviewCount === 'number' && product.reviewCount > 0) {
+    schema.aggregateRating = {
+      '@type': 'AggregateRating',
+      ratingValue: String(product.rating),
+      reviewCount: String(product.reviewCount),
+      bestRating: '5',
+      worstRating: '1',
+    };
+  }
+
+  return schema;
+}
+
+export function getBreadcrumbJsonLd(items) {
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: items.map((item, index) => ({
+      '@type': 'ListItem',
+      position: index + 1,
+      name: item.name,
+      item: `${SITE_URL}${item.path}`,
+    })),
+  };
+}

@@ -56,11 +56,11 @@ export default function SearchOverlay() {
 
   const handleViewAll = (e) => {
     e.preventDefault();
+    const basePath = activeCat !== 'all' ? `/${activeCat}` : '/shop';
     const params = new URLSearchParams();
-    if (activeCat !== 'all') params.set('category', activeCat);
     if (query.trim()) params.set('q', query.trim());
     closeSearch();
-    navigate(`/shop${params.toString() ? `?${params.toString()}` : ''}`);
+    navigate(`${basePath}${params.toString() ? `?${params.toString()}` : ''}`);
   };
 
   return (
@@ -117,20 +117,20 @@ export default function SearchOverlay() {
                   type="button"
                   onClick={closeSearch}
                   aria-label="Close search"
-                  className="flex h-9 w-9 shrink-0 items-center justify-center border border-steel/25 text-steel transition-colors hover:border-bone hover:text-bone"
+                  className="flex h-11 w-11 shrink-0 items-center justify-center border border-steel/25 text-steel transition-colors hover:border-bone hover:text-bone"
                 >
                   <X size={18} />
                 </button>
               </div>
 
-              {/* Category Filter Pills (Sharp edges) */}
+              {/* Category Filter Pills (Sharp edges, 44px tap targets) */}
               <div className="mt-4 flex flex-wrap items-center gap-2">
                 {quickCategories.map((cat) => (
                   <button
                     key={cat.value}
                     type="button"
                     onClick={() => setActiveCat(cat.value)}
-                    className={`border px-3 py-1.5 text-[11px] uppercase tracking-widest transition-all ${
+                    className={`min-h-[44px] border px-3.5 py-2 text-[11px] uppercase tracking-widest transition-all ${
                       activeCat === cat.value
                         ? 'border-bone bg-bone text-ink font-semibold'
                         : 'border-steel/25 bg-ink text-steel hover:border-steel/60 hover:text-bone'

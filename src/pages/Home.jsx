@@ -85,37 +85,41 @@ export default function Home() {
   return (
     <>
       <SEOHead
-        title="Your Style. Your Vibe. — Rings, Bracelets, Keychains, Chains & Tattoos"
-        description="TAP OUT ACCESSORIES crafts bold 316L stainless steel rings, bracelets, keychains, pendants, and chains. Tattoos collection coming soon."
+        fullTitle="316L Steel Chains, Rings & Bracelets | Tap Out Accessories"
+        description="Shop heavyweight 316L stainless steel chains, rings, bracelets, keychains, and photo lockets at Tap Out Accessories. Free shipping in India above ₹1,999."
+        canonicalPath="/"
       />
 
       {/* 1. FULL-WIDTH HERO */}
-      <section className="relative min-h-[82vh] w-full overflow-hidden border-b border-steel/20 bg-ink flex items-center">
-        {/* Studio Hero Photography + Dark Metallic Gradient Overlay */}
+      <section className="relative min-h-[78vh] w-full overflow-hidden border-b border-steel/20 bg-ink flex items-center">
+        {/* Studio Hero Photography + High-Contrast Dark Scrim */}
         <img
-          src="/images/brand/hero-banner.jpg"
-          alt="Heavyweight 316L stainless steel chains, pendants, and signet rings on dark slate"
-          width="1920"
-          height="1080"
-          className="absolute inset-0 h-full w-full object-cover opacity-75"
+          src="/images/brand/hero-banner.webp"
+          alt="Heavyweight 316L stainless steel chains, pendants, bracelets, and signet rings arranged on dark slate stone"
+          width="1344"
+          height="756"
+          loading="eager"
+          fetchpriority="high"
+          decoding="async"
+          className="absolute inset-0 h-full w-full object-cover opacity-65"
         />
         <div
-          className="absolute inset-0 bg-gradient-to-r from-ink via-ink/80 to-ink/30"
+          className="absolute inset-0 bg-gradient-to-r from-ink via-ink/90 to-ink/50"
           aria-hidden="true"
         />
         <div
-          className="absolute inset-0 bg-[radial-gradient(circle_at_70%_35%,rgba(192,192,192,0.16),transparent_55%)]"
+          className="absolute inset-0 bg-[radial-gradient(circle_at_70%_35%,rgba(192,192,192,0.14),transparent_55%)]"
           aria-hidden="true"
         />
 
-        <div className="relative z-10 mx-auto w-full max-w-7xl px-4 py-24 sm:px-6 lg:px-8">
+        <div className="relative z-10 mx-auto w-full max-w-7xl px-4 py-20 sm:px-6 sm:py-24 lg:px-8">
           <motion.div
-            initial={{ opacity: 0, y: 24 }}
+            initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6, ease: 'easeOut' }}
+            transition={{ duration: 0.45, ease: 'easeOut' }}
             className="max-w-3xl"
           >
-            <span className="inline-block border border-steel/40 bg-charcoal/80 px-3.5 py-1.5 text-[11px] uppercase tracking-[0.25em] text-steel backdrop-blur-sm">
+            <span className="inline-block border border-steel/60 bg-ink/85 px-3.5 py-1.5 text-xs font-medium uppercase tracking-[0.22em] text-bone backdrop-blur-sm">
               316L Surgical Grade Hardware
             </span>
 
@@ -123,19 +127,19 @@ export default function Home() {
               TAP OUT <span className="bg-chrome bg-clip-text text-transparent">ACCESSORIES</span>
             </h1>
 
-            <p className="mt-3 font-script text-4xl text-steel sm:text-5xl">
+            <p className="mt-3 font-script text-4xl text-bone sm:text-5xl drop-shadow-[0_2px_10px_rgba(0,0,0,0.85)]">
               Elevate Your Style
             </p>
 
-            <p className="mt-5 text-xs sm:text-sm font-medium uppercase tracking-[0.3em] text-steel/90">
+            <p className="mt-5 text-sm sm:text-base font-medium uppercase tracking-[0.18em] sm:tracking-[0.24em] text-bone/95">
               Rings &bull; Bracelets &bull; Keychains &bull; Chains &bull; Tattoos (Coming Soon)
             </p>
 
             <div className="mt-9 flex flex-wrap items-center gap-4">
-              <Button to="/shop" variant="outline" size="lg" className="border-bone/80 px-9">
+              <Button to="/shop" variant="outline" size="lg" className="border-bone bg-ink/70 px-8">
                 SHOP NOW <span aria-hidden="true">&rarr;</span>
               </Button>
-              <Button to="/shop?category=chains" variant="ghost" size="lg">
+              <Button to="/chains" variant="dark" size="lg">
                 Explore Chains
               </Button>
             </div>
@@ -170,7 +174,7 @@ export default function Home() {
               transition={{ duration: 0.4, delay: idx * 0.08 }}
             >
               <Link
-                to={`/shop?category=${tile.slug}`}
+                to={`/${tile.slug}`}
                 className={`group relative block aspect-[4/5] w-full overflow-hidden border bg-charcoal transition-all duration-300 hover:shadow-silver-glow-strong ${
                   tile.comingSoon
                     ? 'border-[#9B0000]/70 hover:border-red-400'
@@ -179,10 +183,11 @@ export default function Home() {
               >
                 <img
                   src={tile.image}
-                  alt={tile.title}
-                  width="900"
-                  height="1100"
+                  alt={`${tile.title} collection — ${tile.subtitle}`}
+                  width="720"
+                  height="900"
                   loading="lazy"
+                  decoding="async"
                   className={`h-full w-full object-cover transition-transform duration-700 ease-out group-hover:scale-105 ${
                     tile.comingSoon ? 'opacity-80' : ''
                   }`}
@@ -287,7 +292,7 @@ export default function Home() {
               type="button"
               onClick={() => scrollCarousel('prev')}
               aria-label="Scroll new arrivals left"
-              className="flex h-10 w-10 items-center justify-center border border-steel/35 bg-charcoal text-steel transition-colors hover:border-bone hover:text-bone"
+              className="flex h-11 w-11 items-center justify-center border border-steel/35 bg-charcoal text-steel transition-colors hover:border-bone hover:text-bone"
             >
               <ArrowLeft size={16} />
             </button>
@@ -295,7 +300,7 @@ export default function Home() {
               type="button"
               onClick={() => scrollCarousel('next')}
               aria-label="Scroll new arrivals right"
-              className="flex h-10 w-10 items-center justify-center border border-steel/35 bg-charcoal text-steel transition-colors hover:border-bone hover:text-bone"
+              className="flex h-11 w-11 items-center justify-center border border-steel/35 bg-charcoal text-steel transition-colors hover:border-bone hover:text-bone"
             >
               <ArrowRight size={16} />
             </button>
@@ -340,6 +345,36 @@ export default function Home() {
                 </div>
               );
             })}
+          </div>
+        </div>
+      </section>
+
+      {/* 6.5. MATERIAL & SIZING EDITORIAL GUIDE */}
+      <section className="mx-auto max-w-7xl px-4 py-14 sm:px-6 lg:px-8">
+        <div className="grid grid-cols-1 gap-8 border border-steel/20 bg-charcoal/70 p-6 sm:p-10 lg:grid-cols-2">
+          <div className="space-y-3">
+            <p className="text-xs uppercase tracking-[0.25em] text-steel">Material Guide</p>
+            <h2 className="font-heading text-2xl uppercase tracking-wider text-bone sm:text-3xl">
+              Why 316L Stainless Steel &amp; PVD Matter
+            </h2>
+            <p className="text-sm leading-relaxed text-steel/90">
+              Every chain, signet ring, bracelet, keychain, and photo locket at Tap Out Accessories
+              starts with solid 316L stainless steel rather than hollow brass or zinc alloy. Our
+              gold and matte black styles use vacuum PVD bonding to resist sweat, monsoon humidity,
+              and everyday abrasion without staining skin.
+            </p>
+          </div>
+          <div className="space-y-3">
+            <p className="text-xs uppercase tracking-[0.25em] text-steel">Sizing &amp; Stacking</p>
+            <h2 className="font-heading text-2xl uppercase tracking-wider text-bone sm:text-3xl">
+              Built For Everyday Streetwear Rotation
+            </h2>
+            <p className="text-sm leading-relaxed text-steel/90">
+              Layer an 18 in or 20 in Cuban or rope chain above a 22 in pendant locket, stack
+              gothic crown and barbed thorn rings across sizes 7–12 or S–XL, and match your wrist
+              drape in 7.5 in to 8.5 in steel bracelets. Orders above ₹1,999 qualify for free
+              shipping across India with 7-day size exchanges and returns.
+            </p>
           </div>
         </div>
       </section>
@@ -410,10 +445,11 @@ export default function Home() {
               >
                 <img
                   src={shot.image}
-                  alt={shot.caption}
+                  alt={`${shot.caption} styled by ${shot.handle}`}
                   width="600"
                   height="600"
                   loading="lazy"
+                  decoding="async"
                   className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-110"
                 />
                 <div className="absolute inset-0 flex flex-col items-center justify-center bg-ink/75 p-3 text-center opacity-0 transition-opacity duration-300 group-hover:opacity-100">

@@ -43,7 +43,12 @@ export default function Cart() {
 
   return (
     <>
-      <SEOHead title="Shopping Bag" />
+      <SEOHead
+        fullTitle="Shopping Bag | Tap Out Accessories"
+        description="Review your selected 316L stainless steel chains, rings, bracelets, and lockets in your Tap Out Accessories shopping bag."
+        canonicalPath="/cart"
+        noindex
+      />
 
       <div className="mx-auto max-w-7xl px-4 py-10 sm:px-6 lg:px-8">
         <div className="mb-8 flex flex-col justify-between gap-4 border-b border-steel/20 pb-6 sm:flex-row sm:items-end">

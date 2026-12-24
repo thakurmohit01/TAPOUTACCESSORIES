@@ -9,7 +9,12 @@ export default function Wishlist() {
 
   return (
     <>
-      <SEOHead title="Saved Wishlist" />
+      <SEOHead
+        fullTitle="Saved Wishlist | Tap Out Accessories"
+        description="View your saved Tap Out Accessories rings, chains, bracelets, keychains, and lockets."
+        canonicalPath="/wishlist"
+        noindex
+      />
 
       <div className="mx-auto max-w-7xl px-4 py-10 sm:px-6 lg:px-8">
         <div className="mb-8 flex flex-col justify-between gap-4 border-b border-steel/20 pb-6 sm:flex-row sm:items-end">

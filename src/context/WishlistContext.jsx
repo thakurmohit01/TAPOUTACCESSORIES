@@ -1,24 +1,28 @@
-import { createContext, useContext, useEffect, useMemo, useReducer } from 'react';
+import { createContext, useContext, useEffect, useMemo, useReducer, useRef } from 'react';
 import { products } from '../data/products';
 import { useToast } from './ToastContext';
 
 const WISHLIST_STORAGE_KEY = 'tapout_access_wishlist_v1';
+const EMPTY_WISHLIST = { ids: [] };
 
 const WishlistContext = createContext(null);
 
-function loadInitialWishlist() {
+function loadStoredWishlist() {
+  if (typeof window === 'undefined') return EMPTY_WISHLIST;
   try {
-    const raw = localStorage.getItem(WISHLIST_STORAGE_KEY);
-    if (!raw) return { ids: [] };
+    const raw = window.localStorage.getItem(WISHLIST_STORAGE_KEY);
+    if (!raw) return EMPTY_WISHLIST;
     const parsed = JSON.parse(raw);
     return { ids: Array.isArray(parsed.ids) ? parsed.ids : [] };
   } catch {
-    return { ids: [] };
+    return EMPTY_WISHLIST;
   }
 }
 
 function wishlistReducer(state, action) {
   switch (action.type) {
+    case 'HYDRATE':
+      return action.payload;
     case 'TOGGLE_ITEM': {
       const id = action.payload;
       const exists = state.ids.includes(id);
@@ -40,12 +44,22 @@ function wishlistReducer(state, action) {
 }
 
 export function WishlistProvider({ children }) {
-  const [state, dispatch] = useReducer(wishlistReducer, undefined, loadInitialWishlist);
+  const [state, dispatch] = useReducer(wishlistReducer, EMPTY_WISHLIST);
+  const hasHydrated = useRef(false);
   const { addToast } = useToast();
 
   useEffect(() => {
+    const stored = loadStoredWishlist();
+    if (stored.ids.length > 0) {
+      dispatch({ type: 'HYDRATE', payload: stored });
+    }
+    hasHydrated.current = true;
+  }, []);
+
+  useEffect(() => {
+    if (!hasHydrated.current) return;
     try {
-      localStorage.setItem(WISHLIST_STORAGE_KEY, JSON.stringify(state));
+      window.localStorage.setItem(WISHLIST_STORAGE_KEY, JSON.stringify(state));
     } catch {
       // Ignore storage quota errors
     }

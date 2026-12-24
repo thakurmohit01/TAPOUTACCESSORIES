@@ -39,10 +39,11 @@ export default function ProductCard({ product }) {
           {/* Primary Image */}
           <img
             src={product.images[0]}
-            alt={product.name}
+            alt={`${product.name} in ${product.material} (${product.color} finish)`}
             width="800"
             height="800"
             loading="lazy"
+            decoding="async"
             className={`h-full w-full object-cover transition-all duration-500 ${
               product.images[1] ? 'group-hover:opacity-0' : 'group-hover:scale-105'
             } ${!product.inStock ? 'opacity-60 grayscale' : ''}`}
@@ -52,10 +53,11 @@ export default function ProductCard({ product }) {
           {product.images[1] && (
             <img
               src={product.images[1]}
-              alt={`${product.name} alternate view`}
+              alt={`${product.name} close-up angle in ${product.material}`}
               width="800"
               height="800"
               loading="lazy"
+              decoding="async"
               className="absolute inset-0 h-full w-full object-cover opacity-0 transition-all duration-500 group-hover:scale-105 group-hover:opacity-100"
             />
           )}
@@ -80,7 +82,7 @@ export default function ProductCard({ product }) {
               : `Add ${product.name} to wishlist`
           }
           aria-pressed={saved}
-          className="absolute right-3 top-3 flex h-9 w-9 items-center justify-center border border-steel/30 bg-ink/85 text-steel backdrop-blur-sm transition-all hover:border-bone hover:text-bone"
+          className="absolute right-2.5 top-2.5 flex h-11 w-11 items-center justify-center border border-steel/30 bg-ink/85 text-steel backdrop-blur-sm transition-all hover:border-bone hover:text-bone"
         >
           <Heart
             size={16}
@@ -128,7 +130,7 @@ export default function ProductCard({ product }) {
             type="button"
             onClick={handleQuickAdd}
             disabled={!product.inStock}
-            className={`flex w-full items-center justify-center gap-2 border py-2.5 text-[11px] font-semibold uppercase tracking-widest transition-all duration-200 ${
+            className={`flex min-h-[44px] w-full items-center justify-center gap-2 border py-2.5 text-[11px] font-semibold uppercase tracking-widest transition-all duration-200 ${
               product.inStock
                 ? 'border-steel/40 bg-ink text-bone hover:border-bone hover:bg-chrome hover:text-ink'
                 : 'cursor-not-allowed border-steel/15 bg-ink/50 text-steel/45'

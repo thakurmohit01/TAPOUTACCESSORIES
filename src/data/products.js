@@ -24,9 +24,9 @@ export const products = [
       values: ['18 in', '20 in', '22 in', '24 in'],
     },
     images: [
-      '/images/products/cuban-silver-1.jpg',
-      '/images/products/cuban-silver-2.jpg',
-      '/images/products/cuban-silver-3.jpg',
+      '/images/products/cuban-silver-1.webp',
+      '/images/products/cuban-silver-2.webp',
+      '/images/products/cuban-silver-3.webp',
     ],
     description:
       'Forged from solid 316L surgical-grade steel, our signature 10mm Miami Cuban Link sits heavy on the collarbone with zero flex or hollow links. Hand-polished to a cold mirror sheen and locked down by a custom double-safety box clasp.',
@@ -56,9 +56,9 @@ export const products = [
       values: ['18 in', '20 in', '22 in', '24 in'],
     },
     images: [
-      '/images/products/rope-silver-1.jpg',
-      '/images/products/rope-silver-2.jpg',
-      '/images/products/rope-silver-3.jpg',
+      '/images/products/rope-silver-1.webp',
+      '/images/products/rope-silver-2.webp',
+      '/images/products/rope-silver-3.webp',
     ],
     description:
       'Diamond-cut braided links catch low-light reflections from every angle without looking flashy. Built at an everyday 5mm gauge that wears razor-sharp solo over a black tee or stacked alongside a heavier Cuban.',
@@ -88,9 +88,9 @@ export const products = [
       values: ['18 in', '20 in', '22 in', '24 in'],
     },
     images: [
-      '/images/products/figaro-gold-1.jpg',
-      '/images/products/figaro-gold-2.jpg',
-      '/images/products/figaro-gold-3.jpg',
+      '/images/products/figaro-gold-1.webp',
+      '/images/products/figaro-gold-2.webp',
+      '/images/products/figaro-gold-3.webp',
     ],
     description:
       'Classic Italian three-short-one-long link rhythm armored in thick 5x PVD 18K gold bonding over stainless steel. Delivers warm championship gold tone without the fragile softness of hollow karat jewelry.',
@@ -120,9 +120,9 @@ export const products = [
       values: ['18 in', '20 in', '22 in', '24 in'],
     },
     images: [
-      '/images/products/curb-black-1.jpg',
-      '/images/products/curb-black-2.jpg',
-      '/images/products/curb-black-3.jpg',
+      '/images/products/curb-black-1.webp',
+      '/images/products/curb-black-2.webp',
+      '/images/products/curb-black-3.webp',
     ],
     description:
       'Stealth industrial armor. Beveled 7mm flat curb links coated in tactical matte-black titanium PVD for a zero-glare obsidian presence that commands attention without shouting.',
@@ -156,9 +156,9 @@ export const products = [
       values: ['20 in', '22 in', '24 in'],
     },
     images: [
-      '/images/products/gothic-locket-1.jpg',
-      '/images/products/gothic-locket-2.jpg',
-      '/images/products/gothic-locket-3.jpg',
+      '/images/products/gothic-locket-1.webp',
+      '/images/products/gothic-locket-2.webp',
+      '/images/products/gothic-locket-3.webp',
     ],
     description:
       'Keep what drives you close to the chest. Deep-relief oxidized black backgrounds make the raised Gothic "T" crest pop off the brushed steel case, opening on a precision micro-hinge to hold two custom photos.',
@@ -171,7 +171,7 @@ export const products = [
   },
   {
     id: 'prod-6',
-    slug: 'military-dog-tag-pendant-with-ball-chain',
+    slug: 'military-dog-tag-pendant',
     name: 'Military Dog Tag Pendant with Ball Chain',
     category: 'lockets',
     price: 1299,
@@ -188,9 +188,9 @@ export const products = [
       values: ['20 in', '22 in', '24 in'],
     },
     images: [
-      '/images/products/dog-tag-1.jpg',
-      '/images/products/dog-tag-2.jpg',
-      '/images/products/dog-tag-3.jpg',
+      '/images/products/dog-tag-1.webp',
+      '/images/products/dog-tag-2.webp',
+      '/images/products/dog-tag-3.webp',
     ],
     description:
       'Utilitarian heritage stripped down to pure cold steel. Cut from a thick 2.8mm brushed steel billet with chamfered chrome borders and paired with a heavy-gauge military bead chain.',
@@ -203,7 +203,7 @@ export const products = [
   },
   {
     id: 'prod-7',
-    slug: 'cross-pendant-with-rope-chain',
+    slug: 'cross-pendant-chain',
     name: 'Cross Pendant with Rope Chain',
     category: 'lockets',
     price: 1899,
@@ -220,9 +220,9 @@ export const products = [
       values: ['20 in', '22 in', '24 in'],
     },
     images: [
-      '/images/products/cross-pendant-1.jpg',
-      '/images/products/cross-pendant-2.jpg',
-      '/images/products/cross-pendant-3.jpg',
+      '/images/products/cross-pendant-1.webp',
+      '/images/products/cross-pendant-2.webp',
+      '/images/products/cross-pendant-3.webp',
     ],
     description:
       'Architectural multi-layered cross machined with sharp stepped facets that throw industrial chrome highlights. Suspended from an oversized stamped bail on a matching 3.5mm braided rope chain.',
@@ -252,9 +252,9 @@ export const products = [
       values: ['20 in', '22 in', '24 in'],
     },
     images: [
-      '/images/products/shield-black-1.jpg',
-      '/images/products/shield-black-2.jpg',
-      '/images/products/shield-black-3.jpg',
+      '/images/products/shield-black-1.webp',
+      '/images/products/shield-black-2.webp',
+      '/images/products/shield-black-3.webp',
     ],
     description:
       'Heraldic grit recast for modern nocturnal fits. An angular gunmetal-black PVD shield housing a concealed keepsake compartment and laser-etched TAP OUT ACCESSORIES coordinates on the spine.',
@@ -271,7 +271,7 @@ export const products = [
   // ==========================================
   {
     id: 'prod-9',
-    slug: 'signet-ring-with-t-emblem-silver',
+    slug: 't-emblem-signet-ring',
     name: 'Signet Ring with "T" Emblem – Silver',
     category: 'rings',
     price: 1499,
@@ -288,9 +288,9 @@ export const products = [
       values: ['7', '8', '9', '10', '11', '12'],
     },
     images: [
-      '/images/products/signet-silver-1.jpg',
-      '/images/products/signet-silver-2.jpg',
-      '/images/products/signet-silver-3.jpg',
+      '/images/products/signet-silver-1.webp',
+      '/images/products/signet-silver-2.webp',
+      '/images/products/signet-silver-3.webp',
     ],
     description:
       'Our flagship heavyweight Cushion Signet stamped with the TAP OUT ACCESSORIES "T" monogram across a satin-brushed table. Solid inner band with a comfort-curved interior glides effortlessly over the knuckle.',
@@ -320,9 +320,9 @@ export const products = [
       values: ['7', '8', '9', '10', '11', '12'],
     },
     images: [
-      '/images/products/onyx-band-1.jpg',
-      '/images/products/onyx-band-2.jpg',
-      '/images/products/onyx-band-3.jpg',
+      '/images/products/onyx-band-1.webp',
+      '/images/products/onyx-band-2.webp',
+      '/images/products/onyx-band-3.webp',
     ],
     description:
       'Flush-set genuine black onyx channel-locked inside polished steel rails. Clean architectural lines bring sharp monochrome contrast to cuffed sleeves or leather outerwear.',
@@ -352,9 +352,9 @@ export const products = [
       values: ['7', '8', '9', '10', '11', '12'],
     },
     images: [
-      '/images/products/spinner-chrome-1.jpg',
-      '/images/products/spinner-chrome-2.jpg',
-      '/images/products/spinner-chrome-3.jpg',
+      '/images/products/spinner-chrome-1.webp',
+      '/images/products/spinner-chrome-2.webp',
+      '/images/products/spinner-chrome-3.webp',
     ],
     description:
       'Precision-knurled outer kinetic band spins silently on a mirror-chrome chassis. Built for restless focus with industrial machining inspired by billet hardware.',
@@ -384,9 +384,9 @@ export const products = [
       values: ['7', '8', '9', '10', '11', '12'],
     },
     images: [
-      '/images/products/gold-wide-band-1.jpg',
-      '/images/products/gold-wide-band-2.jpg',
-      '/images/products/gold-wide-band-3.jpg',
+      '/images/products/gold-wide-band-1.webp',
+      '/images/products/gold-wide-band-2.webp',
+      '/images/products/gold-wide-band-3.webp',
     ],
     description:
       'Unapologetic 9mm cigar-band silhouette finished in satin-brushed 18K gold PVD with razor-polished bevel rims. Commands presence on an index or thumb.',
@@ -416,7 +416,7 @@ export const products = [
       values: ['S', 'M', 'L', 'XL'],
     },
     images: [
-      '/images/products/crown-ring-1.jpg',
+      '/images/products/crown-ring-1.webp',
     ],
     description:
       'A bold statement piece designed to elevate your style. Sculpted with gothic spire peaks and deep oxidized relief in cold 316L stainless steel for unmistakable dark Y2K presence.',
@@ -446,7 +446,7 @@ export const products = [
       values: ['7', '8', '9', '10', '11', '12'],
     },
     images: [
-      '/images/products/barbed-thorn-ring-1.jpg',
+      '/images/products/barbed-thorn-ring-1.webp',
     ],
     description:
       'Intertwined cyber-gothic thorn spikes cast in high-polish chrome steel. Engineered with rounded inner surfaces so the aggressive silhouette wears effortlessly all day.',
@@ -476,7 +476,7 @@ export const products = [
       values: ['7', '8', '9', '10', '11', '12'],
     },
     images: [
-      '/images/products/gothic-skull-ring-1.jpg',
+      '/images/products/gothic-skull-ring-1.webp',
     ],
     description:
       'Heavy dark streetwear hardware. High-relief gothic skull engraving framed by carved shoulder filigree and blackened patina contrast.',
@@ -510,8 +510,8 @@ export const products = [
       values: ['7.5 in', '8 in', '8.5 in'],
     },
     images: [
-      '/images/products/gothic-chain-bracelet-1.jpg',
-      '/images/products/gothic-chain-bracelet-2.jpg',
+      '/images/products/gothic-chain-bracelet-1.webp',
+      '/images/products/gothic-chain-bracelet-2.webp',
     ],
     description:
       'Details that define you. Interlocking chunky oxidized chrome oval links deliver heavy wrist presence with a gothic streetwear edge that stacks cleanly beside watches or solo.',
@@ -541,7 +541,7 @@ export const products = [
       values: ['7.5 in', '8 in', '8.5 in'],
     },
     images: [
-      '/images/products/thorn-wire-bracelet-1.jpg',
+      '/images/products/thorn-wire-bracelet-1.webp',
     ],
     description:
       'Raw Y2K barbed thorn wire reimagined in polished liquid-chrome steel. Articulated segments flex smoothly around the wrist while keeping razor-sharp visual impact.',
@@ -571,7 +571,7 @@ export const products = [
       values: ['7.5 in', '8 in', '8.5 in'],
     },
     images: [
-      '/images/products/tactical-clasp-bracelet-1.jpg',
+      '/images/products/tactical-clasp-bracelet-1.webp',
     ],
     description:
       'Industrial wrist hardware featuring engraved oxidized link facets locked down by an oversized mechanical trigger clasp. Heavy cold-steel presence built for 24/7 streetwear rotation.',
@@ -605,8 +605,8 @@ export const products = [
       values: ['Polished Chrome', 'Oxidized Silver'],
     },
     images: [
-      '/images/products/star-keychain-1.jpg',
-      '/images/products/star-keychain-2.jpg',
+      '/images/products/star-keychain-1.webp',
+      '/images/products/star-keychain-2.webp',
     ],
     description:
       'Small details, big personality. Sharp asymmetrical Y2K star hardware cast in solid mirror-chrome steel with a heavy-duty split ring and belt-loop clip.',
@@ -619,7 +619,7 @@ export const products = [
   },
   {
     id: 'prod-20',
-    slug: 'gothic-cross-carabiner-keychain',
+    slug: 'gothic-cross-keychain',
     name: 'Gothic Cross Carabiner Keychain',
     category: 'keychains',
     price: 349,
@@ -636,8 +636,8 @@ export const products = [
       values: ['Polished Chrome', 'Matte Black'],
     },
     images: [
-      '/images/products/cross-keychain-1.jpg',
-      '/images/products/cross-keychain-2.jpg',
+      '/images/products/cross-keychain-1.webp',
+      '/images/products/cross-keychain-2.webp',
     ],
     description:
       'Ornate gothic cross hardware paired with an industrial spring-gate carabiner. Built to anchor keys, wallet chains, or sling straps with unmistakable dark chrome attitude.',
@@ -654,7 +654,7 @@ export const products = [
   // ==========================================
   {
     id: 'prod-21',
-    slug: 'gothic-ornate-cross-pendant-chain',
+    slug: 'gothic-cross-pendant',
     name: 'Gothic Ornate Cross Pendant Chain',
     category: 'lockets',
     price: 799,
@@ -671,7 +671,7 @@ export const products = [
       values: ['20 in', '22 in', '24 in'],
     },
     images: [
-      '/images/products/ornate-cross-chain-1.jpg',
+      '/images/products/ornate-cross-chain-1.webp',
     ],
     description:
       'Wear your identity. Sculpted gothic filigree cross pendant forged with blackened recesses and suspended on a heavy-gauge chrome link chain built to anchor any monochrome fit.',
@@ -690,7 +690,7 @@ export const categoryTiles = [
     title: 'Rings',
     subtitle: 'Make Your Statement — Crown, Thorn & Signet Rings',
     countLabel: '7 Styles',
-    image: '/images/categories/rings.jpg',
+    image: '/images/categories/rings.webp',
   },
   {
     slug: 'bracelets',
@@ -698,7 +698,7 @@ export const categoryTiles = [
     subtitle: 'Details That Define You — Chrome & Gothic Links',
     countLabel: '3 Styles',
     badge: 'New',
-    image: '/images/categories/bracelets.jpg',
+    image: '/images/categories/bracelets.webp',
   },
   {
     slug: 'keychains',
@@ -706,21 +706,21 @@ export const categoryTiles = [
     subtitle: 'Small Details, Big Personality — Y2K Metal Hardware',
     countLabel: '2 Styles',
     badge: 'New',
-    image: '/images/categories/keychains.jpg',
+    image: '/images/categories/keychains.webp',
   },
   {
     slug: 'chains',
     title: 'Chains',
     subtitle: 'Heavyweight Cuban, Rope & Curb Links',
     countLabel: '4 Styles',
-    image: '/images/categories/chains.jpg',
+    image: '/images/categories/chains.webp',
   },
   {
     slug: 'lockets',
     title: 'Pendants & Lockets',
     subtitle: 'Wear Your Identity — Cross Pendants & Keepsakes',
     countLabel: '5 Styles',
-    image: '/images/categories/lockets.jpg',
+    image: '/images/categories/lockets.webp',
   },
   {
     slug: 'tattoos',
@@ -729,7 +729,7 @@ export const categoryTiles = [
     countLabel: 'Coming Soon',
     badge: 'Coming Soon',
     comingSoon: true,
-    image: '/images/categories/tattoos.jpg',
+    image: '/images/categories/tattoos.webp',
   },
 ];
 
@@ -768,37 +768,37 @@ export const instagramGallery = [
     id: 'ig-1',
     handle: '@arjun.fits',
     caption: 'Stacked 20" Rope + 22" Cuban Link on brushed steel blocks',
-    image: '/images/instagram/ig-1.jpg',
+    image: '/images/instagram/ig-1.webp',
   },
   {
     id: 'ig-2',
     handle: '@tapoutaccessories',
     caption: 'T-Signet close-up in solid 316L brushed steel',
-    image: '/images/instagram/ig-2.jpg',
+    image: '/images/instagram/ig-2.webp',
   },
   {
     id: 'ig-3',
     handle: '@vikram.noir',
     caption: 'Matte Black Curb Chain after dark',
-    image: '/images/instagram/ig-3.jpg',
+    image: '/images/instagram/ig-3.webp',
   },
   {
     id: 'ig-4',
     handle: '@tapoutaccessories',
     caption: '316L Hardware Bench & Caliper Check',
-    image: '/images/instagram/ig-4.jpg',
+    image: '/images/instagram/ig-4.webp',
   },
   {
     id: 'ig-5',
     handle: '@dev.streetwear',
     caption: 'Gothic "T" Locket in deep-relief oxidized steel',
-    image: '/images/instagram/ig-5.jpg',
+    image: '/images/instagram/ig-5.webp',
   },
   {
     id: 'ig-6',
     handle: '@karan.archive',
     caption: 'Heavyweight Cuban, Cross & Signet vault lineup',
-    image: '/images/instagram/ig-6.jpg',
+    image: '/images/instagram/ig-6.webp',
   },
 ];
 

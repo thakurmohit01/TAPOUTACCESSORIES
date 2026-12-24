@@ -23,15 +23,13 @@ export default function QuantitySelector({
         onClick={() => onChange(Math.max(min, quantity - 1))}
         disabled={disabled || quantity <= min}
         aria-label="Decrease quantity"
-        className={`flex items-center justify-center text-steel transition-colors hover:bg-white/5 hover:text-bone disabled:opacity-35 ${
-          isSmall ? 'h-8 w-8' : 'h-11 w-11'
-        }`}
+        className={`flex h-11 w-11 items-center justify-center text-steel transition-colors hover:bg-white/5 hover:text-bone disabled:opacity-35`}
       >
-        <Minus size={isSmall ? 13 : 15} />
+        <Minus size={isSmall ? 14 : 15} />
       </button>
       <span
-        className={`flex items-center justify-center border-x border-steel/20 font-medium text-bone select-none ${
-          isSmall ? 'h-8 w-9 text-xs' : 'h-11 w-12 text-sm'
+        className={`flex h-11 items-center justify-center border-x border-steel/20 font-medium text-bone select-none ${
+          isSmall ? 'w-10 text-xs' : 'w-12 text-sm'
         }`}
         aria-live="polite"
       >
@@ -42,11 +40,9 @@ export default function QuantitySelector({
         onClick={() => onChange(Math.min(max, quantity + 1))}
         disabled={disabled || quantity >= max}
         aria-label="Increase quantity"
-        className={`flex items-center justify-center text-steel transition-colors hover:bg-white/5 hover:text-bone disabled:opacity-35 ${
-          isSmall ? 'h-8 w-8' : 'h-11 w-11'
-        }`}
+        className={`flex h-11 w-11 items-center justify-center text-steel transition-colors hover:bg-white/5 hover:text-bone disabled:opacity-35`}
       >
-        <Plus size={isSmall ? 13 : 15} />
+        <Plus size={isSmall ? 14 : 15} />
       </button>
     </div>
   );

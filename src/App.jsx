@@ -1,9 +1,10 @@
 import { Suspense, lazy } from 'react';
-import { Route, Routes } from 'react-router-dom';
+import { Navigate, Route, Routes } from 'react-router-dom';
 import Layout from './components/layout/Layout';
 import ScrollToTop from './components/layout/ScrollToTop';
+import { OLD_SLUG_REDIRECTS, VALID_CATEGORIES } from './data/seo';
 
-// Code-split route pages via React.lazy
+// Code-split route pages via React.lazy for smaller initial bundles
 const Home = lazy(() => import('./pages/Home'));
 const Shop = lazy(() => import('./pages/Shop'));
 const ProductDetail = lazy(() => import('./pages/ProductDetail'));
@@ -29,24 +30,60 @@ function RouteFallback() {
   );
 }
 
-export default function App() {
+export function AppRoutes({ pages }) {
+  const {
+    HomePage = Home,
+    ShopPage = Shop,
+    ProductDetailPage = ProductDetail,
+    CartPage = Cart,
+    CheckoutPage = Checkout,
+    WishlistPage = Wishlist,
+    AboutPage = About,
+    ContactPage = Contact,
+    NotFoundPage = NotFound,
+  } = pages || {};
+
+  return (
+    <Routes>
+      <Route path="/" element={<HomePage />} />
+      <Route path="/shop" element={<ShopPage />} />
+      {VALID_CATEGORIES.map((cat) => (
+        <Route
+          key={cat}
+          path={`/${cat}`}
+          element={<ShopPage forcedCategory={cat} />}
+        />
+      ))}
+      {Object.entries(OLD_SLUG_REDIRECTS).map(([oldSlug, newSlug]) => (
+        <Route
+          key={oldSlug}
+          path={`/product/${oldSlug}`}
+          element={<Navigate to={`/product/${newSlug}`} replace />}
+        />
+      ))}
+      <Route path="/product/:slug" element={<ProductDetailPage />} />
+      <Route path="/cart" element={<CartPage />} />
+      <Route path="/checkout" element={<CheckoutPage />} />
+      <Route path="/wishlist" element={<WishlistPage />} />
+      <Route path="/about" element={<AboutPage />} />
+      <Route path="/contact" element={<ContactPage />} />
+      <Route path="*" element={<NotFoundPage />} />
+    </Routes>
+  );
+}
+
+export default function App({ pages } = {}) {
   return (
     <>
       <ScrollToTop />
       <Layout>
-        <Suspense fallback={<RouteFallback />}>
-          <Routes>
-            <Route path="/" element={<Home />} />
-            <Route path="/shop" element={<Shop />} />
-            <Route path="/product/:slug" element={<ProductDetail />} />
-            <Route path="/cart" element={<Cart />} />
-            <Route path="/checkout" element={<Checkout />} />
-            <Route path="/wishlist" element={<Wishlist />} />
-            <Route path="/about" element={<About />} />
-            <Route path="/contact" element={<Contact />} />
-            <Route path="*" element={<NotFound />} />
-          </Routes>
-        </Suspense>
+        {pages ? (
+          <AppRoutes pages={pages} />
+        ) : (
+          <Suspense fallback={<RouteFallback />}>
+            <AppRoutes />
+          </Suspense>
+        )}
       </Layout>
     </>
   );

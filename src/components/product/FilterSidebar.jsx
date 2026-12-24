@@ -43,7 +43,7 @@ export default function FilterSidebar({
         <button
           type="button"
           onClick={onReset}
-          className="inline-flex items-center gap-1.5 text-[11px] uppercase tracking-widest text-steel hover:text-bone transition-colors"
+          className="inline-flex min-h-[44px] items-center gap-1.5 px-2 text-[11px] uppercase tracking-widest text-steel hover:text-bone transition-colors"
         >
           <RotateCcw size={12} /> Reset
         </button>
@@ -62,7 +62,7 @@ export default function FilterSidebar({
                 key={cat.value}
                 type="button"
                 onClick={() => onChange({ ...filters, category: cat.value })}
-                className={`flex w-full items-center justify-between border px-3 py-2 text-left text-xs uppercase tracking-wider transition-all ${
+                className={`flex min-h-[44px] w-full items-center justify-between border px-3 py-2 text-left text-xs uppercase tracking-wider transition-all ${
                   active
                     ? 'border-bone bg-charcoal-light text-bone font-semibold'
                     : 'border-steel/15 bg-ink text-steel hover:border-steel/45 hover:text-bone'

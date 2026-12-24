@@ -1,7 +1,8 @@
 import { useEffect, useMemo, useState } from 'react';
-import { Link, useSearchParams } from 'react-router-dom';
+import { Link, useNavigate, useSearchParams } from 'react-router-dom';
 import { Bell, CheckCircle2, ChevronRight, SlidersHorizontal, Sparkles, X } from 'lucide-react';
 import { products } from '../data/products';
+import { CATEGORY_SEO, VALID_CATEGORIES, getBreadcrumbJsonLd } from '../data/seo';
 import ProductCard from '../components/product/ProductCard';
 import FilterSidebar from '../components/product/FilterSidebar';
 import Badge from '../components/ui/Badge';
@@ -22,27 +23,21 @@ const sortOptions = [
   { label: 'Top Rated', value: 'rating' },
 ];
 
-const validCategories = ['chains', 'lockets', 'rings', 'bracelets', 'keychains', 'tattoos'];
-
-const categoryTitles = {
-  all: 'All Hardware',
-  rings: 'Rings',
-  bracelets: 'Bracelets',
-  keychains: 'Keychains',
-  chains: 'Chains',
-  lockets: 'Pendants & Lockets',
-  tattoos: 'Tattoos',
-};
-
-export default function Shop() {
+export default function Shop({ forcedCategory = null }) {
+  const navigate = useNavigate();
   const [searchParams, setSearchParams] = useSearchParams();
   const urlCategory = searchParams.get('category');
   const urlQuery = searchParams.get('q') || '';
 
-  const initialCategory = validCategories.includes(urlCategory) ? urlCategory : 'all';
+  const resolvedCategory =
+    forcedCategory && VALID_CATEGORIES.includes(forcedCategory)
+      ? forcedCategory
+      : VALID_CATEGORIES.includes(urlCategory)
+        ? urlCategory
+        : 'all';
 
   const [filters, setFilters] = useState({
-    category: initialCategory,
+    category: resolvedCategory,
     maxPrice: MAX_CATALOG_PRICE,
     materials: [],
     colors: [],
@@ -54,29 +49,43 @@ export default function Shop() {
   const [tattooEmail, setTattooEmail] = useState('');
   const [tattooNotifyState, setTattooNotifyState] = useState({ submitted: false, error: '' });
 
-  // Sync filter state when URL ?category= changes (e.g., clicking Navbar category links)
+  // Redirect legacy /shop?category=<cat> URLs to clean /<cat> routes
   useEffect(() => {
-    const nextCat = validCategories.includes(urlCategory) ? urlCategory : 'all';
-    setFilters((prev) => (prev.category === nextCat ? prev : { ...prev, category: nextCat }));
+    if (!forcedCategory && urlCategory && VALID_CATEGORIES.includes(urlCategory)) {
+      const nextParams = new URLSearchParams(searchParams);
+      nextParams.delete('category');
+      const qs = nextParams.toString();
+      navigate(`/${urlCategory}${qs ? `?${qs}` : ''}`, { replace: true });
+    }
+  }, [forcedCategory, urlCategory, searchParams, navigate]);
+
+  // Sync filter state when route category changes
+  useEffect(() => {
+    setFilters((prev) =>
+      prev.category === resolvedCategory ? prev : { ...prev, category: resolvedCategory }
+    );
     setVisibleCount(PAGE_SIZE);
-  }, [urlCategory]);
+  }, [resolvedCategory]);
 
   const isLoading = useSimulatedLoading(
-    [filters.category, sortBy, urlQuery, filters.inStockOnly, filters.colors.join(',')],
-    260
+    [filters.category, sortBy, urlQuery, filters.inStockOnly, filters.materials.join(',')],
+    220
   );
 
   const handleFilterChange = (nextFilters) => {
     setFilters(nextFilters);
     setVisibleCount(PAGE_SIZE);
 
-    const nextParams = new URLSearchParams(searchParams);
-    if (nextFilters.category && nextFilters.category !== 'all') {
-      nextParams.set('category', nextFilters.category);
-    } else {
+    if (nextFilters.category !== filters.category) {
+      const nextParams = new URLSearchParams(searchParams);
       nextParams.delete('category');
+      const qs = nextParams.toString();
+      const targetPath =
+        nextFilters.category && nextFilters.category !== 'all'
+          ? `/${nextFilters.category}`
+          : '/shop';
+      navigate(`${targetPath}${qs ? `?${qs}` : ''}`, { replace: true });
     }
-    setSearchParams(nextParams, { replace: true });
   };
 
   const resetFilters = () => {
@@ -89,7 +98,7 @@ export default function Shop() {
     });
     setSortBy('featured');
     setVisibleCount(PAGE_SIZE);
-    setSearchParams({}, { replace: true });
+    navigate('/shop', { replace: true });
   };
 
   const filteredProducts = useMemo(() => {
@@ -174,20 +183,35 @@ export default function Shop() {
   const displayedProducts = filteredProducts.slice(0, visibleCount);
   const hasMore = visibleCount < filteredProducts.length;
 
-  const pageHeading = categoryTitles[filters.category] || 'All Hardware';
+  const seoMeta = CATEGORY_SEO[filters.category] || CATEGORY_SEO.all;
+  const pageHeading = seoMeta.heading;
+
+  const breadcrumbSchema = getBreadcrumbJsonLd(
+    filters.category === 'all'
+      ? [
+          { name: 'Home', path: '/' },
+          { name: 'Shop', path: '/shop' },
+        ]
+      : [
+          { name: 'Home', path: '/' },
+          { name: 'Shop', path: '/shop' },
+          { name: pageHeading, path: seoMeta.path },
+        ]
+  );
 
   const activeFilterCount =
     (filters.category !== 'all' ? 1 : 0) +
     (filters.maxPrice < MAX_CATALOG_PRICE ? 1 : 0) +
-    filters.colors.length +
     filters.materials.length +
     (filters.inStockOnly ? 1 : 0);
 
   return (
     <>
       <SEOHead
-        title={`Shop ${pageHeading}`}
-        description={`Browse TAP OUT ACCESSORIES ${pageHeading.toLowerCase()} engineered from 316L surgical-grade stainless steel.`}
+        fullTitle={seoMeta.title}
+        description={seoMeta.description}
+        canonicalPath={seoMeta.path}
+        jsonLd={breadcrumbSchema}
       />
 
       <div className="mx-auto max-w-[1440px] px-4 py-8 sm:px-6 lg:px-8">
@@ -210,11 +234,14 @@ export default function Shop() {
 
         {/* Top Title + Result Count + Controls */}
         <div className="mb-8 flex flex-col gap-4 border-b border-steel/20 pb-6 sm:flex-row sm:items-end sm:justify-between">
-          <div>
+          <div className="max-w-2xl">
             <h1 className="font-heading text-4xl uppercase tracking-wider text-bone sm:text-5xl">
               {pageHeading}
             </h1>
-            <p className="mt-1.5 text-xs uppercase tracking-widest text-steel/80">
+            <p className="mt-2 text-sm leading-relaxed text-steel/90">
+              {seoMeta.intro}
+            </p>
+            <p className="mt-2 text-xs uppercase tracking-widest text-steel/80">
               {isTattoosCategory ? (
                 <span className="font-semibold text-red-400">
                   Coming Soon &bull; Temporary &amp; Semi-Permanent Ink Drops
@@ -239,7 +266,7 @@ export default function Shop() {
             <button
               type="button"
               onClick={() => setMobileFiltersOpen(true)}
-              className="inline-flex items-center gap-2 border border-steel/35 bg-charcoal px-4 py-2.5 text-xs font-semibold uppercase tracking-widest text-bone transition-colors hover:border-bone lg:hidden"
+              className="inline-flex min-h-[44px] items-center gap-2 border border-steel/35 bg-charcoal px-4 py-2.5 text-xs font-semibold uppercase tracking-widest text-bone transition-colors hover:border-bone lg:hidden"
             >
               <SlidersHorizontal size={14} />
               Filters {activeFilterCount > 0 && `(${activeFilterCount})`}
@@ -257,7 +284,7 @@ export default function Shop() {
                 id="shop-sort"
                 value={sortBy}
                 onChange={(e) => setSortBy(e.target.value)}
-                className="rounded-none border border-steel/35 bg-charcoal px-3.5 py-2.5 text-xs uppercase tracking-wider text-bone focus:border-accent focus:outline-none"
+                className="min-h-[44px] rounded-none border border-steel/35 bg-charcoal px-3.5 py-2.5 text-xs uppercase tracking-wider text-bone focus:border-accent focus:outline-none"
               >
                 {sortOptions.map((opt) => (
                   <option key={opt.value} value={opt.value} className="bg-charcoal text-bone">
@@ -311,10 +338,11 @@ export default function Shop() {
                 <div className="grid grid-cols-1 lg:grid-cols-12">
                   <div className="relative min-h-[320px] lg:col-span-5">
                     <img
-                      src="/images/categories/tattoos.jpg"
-                      alt="TAP OUT ACCESSORIES Tattoos Collection — Coming Soon"
-                      width="900"
-                      height="1100"
+                      src="/images/categories/tattoos.webp"
+                      alt="Dark gothic tribal and cyber-sigilism temporary tattoo preview for the upcoming Tap Out Accessories Tattoos Collection"
+                      width="720"
+                      height="960"
+                      decoding="async"
                       className="h-full w-full object-cover"
                     />
                     <div className="absolute inset-0 bg-gradient-to-t from-ink via-ink/25 to-transparent lg:bg-gradient-to-r lg:from-transparent lg:to-charcoal" />
@@ -458,6 +486,22 @@ export default function Shop() {
                   </div>
                 )}
               </>
+            )}
+
+            {/* Category Guide Copy */}
+            {seoMeta.guideParagraphs?.length > 0 && (
+              <section className="mt-14 border-t border-steel/20 pt-10">
+                <div className="border border-steel/15 bg-charcoal/60 p-6 sm:p-8 space-y-3">
+                  <h2 className="font-heading text-2xl uppercase tracking-wider text-bone">
+                    {seoMeta.guideHeading}
+                  </h2>
+                  {seoMeta.guideParagraphs.map((paragraph, idx) => (
+                    <p key={idx} className="text-sm leading-relaxed text-steel/90">
+                      {paragraph}
+                    </p>
+                  ))}
+                </div>
+              </section>
             )}
           </div>
         </div>

@@ -25,8 +25,9 @@ export default function About() {
   return (
     <>
       <SEOHead
-        title="Brand Story"
-        description="Born out of frustration with disposable men's fashion jewelry, TAP OUT ACCESSORIES engineers heavyweight 316L stainless steel hardware built to endure."
+        fullTitle="About Us — 316L Steel Craft | Tap Out Accessories"
+        description="Learn how Tap Out Accessories crafts solid 316L stainless steel chains, rings, bracelets, and lockets built with vacuum PVD coatings."
+        canonicalPath="/about"
       />
 
       {/* Hero Header */}
@@ -51,11 +52,12 @@ export default function About() {
           <div className="lg:col-span-6">
             <div className="border border-steel/30 bg-charcoal p-2 shadow-silver-glow">
               <img
-                src="/images/brand/workshop-bench.jpg"
-                alt="TAP OUT ACCESSORIES 316L Steel Bench Craft"
-                width="900"
+                src="/images/brand/workshop-bench.webp"
+                alt="Tap Out Accessories 316L stainless steel jewelry workbench with calipers and steel hardware"
+                width="1000"
                 height="750"
                 loading="lazy"
+                decoding="async"
                 className="w-full object-cover"
               />
             </div>

@@ -1,29 +1,34 @@
-import { createContext, useContext, useEffect, useMemo, useReducer, useState } from 'react';
+import { createContext, useContext, useEffect, useMemo, useReducer, useRef, useState } from 'react';
 import { useToast } from './ToastContext';
 
 const CART_STORAGE_KEY = 'tapout_access_cart_v1';
 const FREE_SHIPPING_THRESHOLD = 1999;
 const STANDARD_SHIPPING_FEE = 99;
 const VALID_COUPON = { code: 'TAPOUT10', percent: 10 };
+const EMPTY_CART = { items: [], coupon: null };
 
 const CartContext = createContext(null);
 
-function loadInitialCart() {
+function loadStoredCart() {
+  if (typeof window === 'undefined') return EMPTY_CART;
   try {
-    const raw = localStorage.getItem(CART_STORAGE_KEY);
-    if (!raw) return { items: [], coupon: null };
+    const raw = window.localStorage.getItem(CART_STORAGE_KEY);
+    if (!raw) return EMPTY_CART;
     const parsed = JSON.parse(raw);
     return {
       items: Array.isArray(parsed.items) ? parsed.items : [],
       coupon: parsed.coupon || null,
     };
   } catch {
-    return { items: [], coupon: null };
+    return EMPTY_CART;
   }
 }
 
 function cartReducer(state, action) {
   switch (action.type) {
+    case 'HYDRATE':
+      return action.payload;
+
     case 'ADD_ITEM': {
       const { product, selectedOption, quantity } = action.payload;
       const optionValue = selectedOption || product.options?.values?.[0] || 'Standard';
@@ -94,15 +99,26 @@ function cartReducer(state, action) {
 }
 
 export function CartProvider({ children }) {
-  const [state, dispatch] = useReducer(cartReducer, undefined, loadInitialCart);
+  const [state, dispatch] = useReducer(cartReducer, EMPTY_CART);
   const [isCartOpen, setIsCartOpen] = useState(false);
   const [isSearchOpen, setIsSearchOpen] = useState(false);
+  const hasHydrated = useRef(false);
   const { addToast } = useToast();
+
+  // Hydrate persisted cart after mount to prevent SSR/prerender hydration mismatch
+  useEffect(() => {
+    const stored = loadStoredCart();
+    if (stored.items.length > 0 || stored.coupon) {
+      dispatch({ type: 'HYDRATE', payload: stored });
+    }
+    hasHydrated.current = true;
+  }, []);
 
   // Persist cart state in localStorage
   useEffect(() => {
+    if (!hasHydrated.current) return;
     try {
-      localStorage.setItem(CART_STORAGE_KEY, JSON.stringify(state));
+      window.localStorage.setItem(CART_STORAGE_KEY, JSON.stringify(state));
     } catch {
       // Ignore storage quota issues silently
     }

@@ -1,0 +1,84 @@
+{
+  "cleanUrls": true,
+  "trailingSlash": false,
+  "redirects": [
+    {
+      "source": "/shop",
+      "has": [{ "type": "query", "key": "category", "value": "chains" }],
+      "destination": "/chains",
+      "permanent": true
+    },
+    {
+      "source": "/shop",
+      "has": [{ "type": "query", "key": "category", "value": "rings" }],
+      "destination": "/rings",
+      "permanent": true
+    },
+    {
+      "source": "/shop",
+      "has": [{ "type": "query", "key": "category", "value": "bracelets" }],
+      "destination": "/bracelets",
+      "permanent": true
+    },
+    {
+      "source": "/shop",
+      "has": [{ "type": "query", "key": "category", "value": "keychains" }],
+      "destination": "/keychains",
+      "permanent": true
+    },
+    {
+      "source": "/shop",
+      "has": [{ "type": "query", "key": "category", "value": "lockets" }],
+      "destination": "/lockets",
+      "permanent": true
+    },
+    {
+      "source": "/shop",
+      "has": [{ "type": "query", "key": "category", "value": "tattoos" }],
+      "destination": "/tattoos",
+      "permanent": true
+    },
+    {
+      "source": "/product/military-dog-tag-pendant-with-ball-chain",
+      "destination": "/product/military-dog-tag-pendant",
+      "permanent": true
+    },
+    {
+      "source": "/product/cross-pendant-with-rope-chain",
+      "destination": "/product/cross-pendant-chain",
+      "permanent": true
+    },
+    {
+      "source": "/product/signet-ring-with-t-emblem-silver",
+      "destination": "/product/t-emblem-signet-ring",
+      "permanent": true
+    },
+    {
+      "source": "/product/gothic-ornate-cross-pendant-chain",
+      "destination": "/product/gothic-cross-pendant",
+      "permanent": true
+    },
+    {
+      "source": "/product/gothic-cross-carabiner-keychain",
+      "destination": "/product/gothic-cross-keychain",
+      "permanent": true
+    }
+  ],
+  "rewrites": [
+    { "source": "/(.*)", "destination": "/index.html" }
+  ],
+  "headers": [
+    {
+      "source": "/images/(.*)",
+      "headers": [
+        { "key": "Cache-Control", "value": "public, max-age=31536000, immutable" }
+      ]
+    },
+    {
+      "source": "/assets/(.*)",
+      "headers": [
+        { "key": "Cache-Control", "value": "public, max-age=31536000, immutable" }
+      ]
+    }
+  ]
+}

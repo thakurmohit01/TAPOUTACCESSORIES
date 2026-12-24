@@ -3,10 +3,10 @@ export default function AnnouncementBar() {
     <div
       role="region"
       aria-label="Store announcement"
-      className="border-b border-steel/20 bg-charcoal px-4 py-2 text-center text-[11px] font-medium uppercase tracking-[0.2em] text-steel"
+      className="border-b border-steel/20 bg-charcoal px-3 py-2 text-center text-[11px] sm:text-xs font-medium uppercase tracking-[0.12em] sm:tracking-[0.2em] text-bone/90 leading-relaxed"
     >
-      Free shipping on orders above <span className="text-bone font-semibold">₹1,999</span>{' '}
-      <span className="mx-2 text-steel/40">|</span> Easy 7-day returns
+      Free shipping on orders above <span className="text-white font-semibold">₹1,999</span>{' '}
+      <span className="mx-1.5 sm:mx-2 text-steel/50">|</span> Easy 7-day returns
     </div>
   );
 }

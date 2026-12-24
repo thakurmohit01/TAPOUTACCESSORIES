@@ -10,42 +10,44 @@ const productCategories = [
   {
     label: 'All Products',
     to: '/shop',
-    match: (loc) => loc.pathname === '/shop' && !loc.search.includes('category='),
+    match: (loc) => loc.pathname === '/shop',
   },
   {
     label: 'Rings',
-    to: '/shop?category=rings',
-    match: (loc) => loc.pathname === '/shop' && loc.search.includes('category=rings'),
+    to: '/rings',
+    match: (loc) => loc.pathname === '/rings',
   },
   {
     label: 'Bracelets',
-    to: '/shop?category=bracelets',
+    to: '/bracelets',
     badge: 'New',
-    match: (loc) => loc.pathname === '/shop' && loc.search.includes('category=bracelets'),
+    match: (loc) => loc.pathname === '/bracelets',
   },
   {
     label: 'Keychains',
-    to: '/shop?category=keychains',
+    to: '/keychains',
     badge: 'New',
-    match: (loc) => loc.pathname === '/shop' && loc.search.includes('category=keychains'),
+    match: (loc) => loc.pathname === '/keychains',
   },
   {
     label: 'Chains',
-    to: '/shop?category=chains',
-    match: (loc) => loc.pathname === '/shop' && loc.search.includes('category=chains'),
+    to: '/chains',
+    match: (loc) => loc.pathname === '/chains',
   },
   {
     label: 'Pendants & Lockets',
-    to: '/shop?category=lockets',
-    match: (loc) => loc.pathname === '/shop' && loc.search.includes('category=lockets'),
+    to: '/lockets',
+    match: (loc) => loc.pathname === '/lockets',
   },
   {
     label: 'Tattoos',
-    to: '/shop?category=tattoos',
+    to: '/tattoos',
     soon: true,
-    match: (loc) => loc.pathname === '/shop' && loc.search.includes('category=tattoos'),
+    match: (loc) => loc.pathname === '/tattoos',
   },
 ];
+
+const categoryPaths = new Set(['/shop', '/rings', '/bracelets', '/keychains', '/chains', '/lockets', '/tattoos']);
 
 export default function Navbar() {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
@@ -57,25 +59,25 @@ export default function Navbar() {
 
   const isHomeActive = location.pathname === '/';
   const isProductsActive =
-    location.pathname === '/shop' || location.pathname.startsWith('/product/');
+    categoryPaths.has(location.pathname) || location.pathname.startsWith('/product/');
   const isAboutActive = location.pathname === '/about';
   const isContactActive = location.pathname === '/contact';
 
   return (
     <>
-      <header className="sticky top-0 z-40 border-b border-steel/20 bg-ink/95 backdrop-blur-md">
-        <div className="mx-auto flex h-16 sm:h-20 max-w-7xl items-center justify-between px-4 sm:px-6 lg:px-8">
+      <header className="sticky top-0 z-40 w-full border-b border-steel/20 bg-ink/95 backdrop-blur-md">
+        <div className="mx-auto flex h-16 sm:h-20 max-w-7xl items-center justify-between gap-1 px-2 sm:px-6 lg:px-8">
           {/* Left: Mobile Menu Button + Logo */}
-          <div className="flex items-center gap-3">
+          <div className="flex min-w-0 items-center gap-1.5 sm:gap-3">
             <button
               type="button"
               onClick={() => setMobileMenuOpen(true)}
               aria-label="Open navigation menu"
-              className="flex h-10 w-10 items-center justify-center border border-steel/25 text-bone transition-colors hover:border-bone lg:hidden"
+              className="flex h-11 w-11 shrink-0 items-center justify-center border border-steel/25 text-bone transition-colors hover:border-bone lg:hidden"
             >
               <Menu size={20} />
             </button>
-            <Logo />
+            <Logo className="min-w-0" />
           </div>
 
           {/* Center: Desktop Navigation Links */}
@@ -194,13 +196,13 @@ export default function Navbar() {
             </Link>
           </nav>
 
-          {/* Right: Action Icons */}
-          <div className="flex items-center gap-1.5 sm:gap-3">
+          {/* Right: Action Icons (44x44px tap targets) */}
+          <div className="flex shrink-0 items-center gap-0 sm:gap-2">
             <button
               type="button"
               onClick={openSearch}
               aria-label="Search products"
-              className="flex h-10 w-10 items-center justify-center text-steel transition-colors hover:bg-white/5 hover:text-bone"
+              className="flex h-11 w-11 items-center justify-center text-steel transition-colors hover:bg-white/5 hover:text-bone"
             >
               <Search size={19} />
             </button>
@@ -208,7 +210,7 @@ export default function Navbar() {
             <Link
               to="/wishlist"
               aria-label={`Wishlist (${wishlistCount} items)`}
-              className="relative flex h-10 w-10 items-center justify-center text-steel transition-colors hover:bg-white/5 hover:text-bone"
+              className="relative flex h-11 w-11 items-center justify-center text-steel transition-colors hover:bg-white/5 hover:text-bone"
             >
               <Heart size={19} />
               {wishlistCount > 0 && (
@@ -222,7 +224,7 @@ export default function Navbar() {
               type="button"
               onClick={openCart}
               aria-label={`Shopping bag (${totalItems} items)`}
-              className="relative flex h-10 w-10 items-center justify-center text-steel transition-colors hover:bg-white/5 hover:text-bone"
+              className="relative flex h-11 w-11 items-center justify-center text-steel transition-colors hover:bg-white/5 hover:text-bone"
             >
               <ShoppingBag size={19} />
               {totalItems > 0 && (

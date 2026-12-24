@@ -5,7 +5,11 @@ import SEOHead from '../components/ui/SEOHead';
 export default function NotFound() {
   return (
     <>
-      <SEOHead title="404 — Page Not Found" />
+      <SEOHead
+        fullTitle="Page Not Found (404) | Tap Out Accessories"
+        description="The page you requested could not be found on Tap Out Accessories."
+        noindex
+      />
       <div className="mx-auto flex min-h-[65vh] max-w-2xl flex-col items-center justify-center px-4 py-20 text-center">
         <span className="border border-steel/35 bg-charcoal px-3 py-1 text-[11px] uppercase tracking-[0.25em] text-steel">
           Error 404
